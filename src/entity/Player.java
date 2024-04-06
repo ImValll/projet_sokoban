@@ -22,8 +22,8 @@ public class Player extends Entity {
     }
 
     public void setDefaultValues() {
-        x = gp.tileSize * 23;
-        y = gp.tileSize * 21;
+        x = gp.tileSize * 1;
+        y = gp.tileSize * 1;
         speed = 4;
         direction = "static";
     }
@@ -39,10 +39,8 @@ public class Player extends Entity {
             down3 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_3.png"));
             left1 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_1.png"));
             left2 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_2.png"));
-            left3 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_3.png"));
             right1 = ImageIO.read(getClass().getResourceAsStream("/player/player_right_1.png"));
             right2 = ImageIO.read(getClass().getResourceAsStream("/player/player_right_2.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/player/player_right_3.png"));
         }catch(IOException e) {
             e.printStackTrace();
         }
@@ -119,31 +117,19 @@ public class Player extends Entity {
                 }
                 break;
             case "left":
-                if(spriteNum == 1) {
+                if(spriteNum == 1 || spriteNum == 3) {
                     image = left1;
                 }
-                else if(spriteNum == 2) {
+                else if(spriteNum == 2 || spriteNum == 4) {
                     image = left2;
-                }
-                else if(spriteNum == 3) {
-                    image = left1;
-                }
-                else if(spriteNum == 4) {
-                    image = left3;
                 }
                 break;
             case "right":
-                if(spriteNum == 1) {
+                if(spriteNum == 1 || spriteNum == 3) {
                     image = right1;
                 }
-                else if(spriteNum == 2) {
+                else if(spriteNum == 2 || spriteNum == 4) {
                     image = right2;
-                }
-                else if(spriteNum == 3) {
-                    image = right1;
-                }
-                else if(spriteNum == 4) {
-                    image = right3;
                 }
                 break;
             case "static":
