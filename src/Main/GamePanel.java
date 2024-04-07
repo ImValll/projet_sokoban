@@ -8,22 +8,23 @@ import java.awt.*;
 
 public class GamePanel extends JPanel implements Runnable {
     // SCREEN SETTINGS
-    final int originalTilesSize = 32; //16x16 tile
-    final int scale = 2;
+    private final int originalTilesSize = 32; //16x16 tile
+    private final int scale = 2;
 
-    public final int tileSize = originalTilesSize * scale; // 48x48 tile
-    public final int maxScreenCol = 16;
-    public final int maxScreenRow = 12;
-    public final int screenWidth = tileSize * maxScreenCol; // 796 pixels
-    public final int screenHeight = tileSize * maxScreenRow; // 576 pixels
+    private final int tileSize = originalTilesSize * scale; // 48x48 tile
+    private final int maxScreenCol = 16;
+    private final int maxScreenRow = 12;
+    private final int screenWidth = tileSize * maxScreenCol; // 796 pixels
+    private final int screenHeight = tileSize * maxScreenRow; // 576 pixels
 
     //FPS
-    int FPS = 60;
+    private int FPS = 60;
 
-    TileManager tileM = new TileManager(this);
-    KeyHandler keyH = new KeyHandler();
-    Thread gameThread;
-    public Player player = new Player(this, keyH);
+    private TileManager tileM = new TileManager(this);
+    private KeyHandler keyH = new KeyHandler();
+    private Thread gameThread;
+    private CollisionChecker cChecker = new CollisionChecker(this);
+    private Player player = new Player(this, keyH);
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -77,5 +78,25 @@ public class GamePanel extends JPanel implements Runnable {
         tileM.draw(g2);
         player.draw(g2);
         g2.dispose();
+    }
+
+    public CollisionChecker getcChecker() {
+        return cChecker;
+    }
+
+    public int getTileSize() {
+        return tileSize;
+    }
+
+    public int getMaxScreenCol() {
+        return maxScreenCol;
+    }
+
+    public int getMaxScreenRow() {
+        return maxScreenRow;
+    }
+
+    public TileManager getTileM() {
+        return tileM;
     }
 }

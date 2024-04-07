@@ -19,7 +19,7 @@ public class TileManager {
         this.gp = gp;
 
         tile = new Tile[10];
-        mapTileNum = new int[gp.maxScreenCol][gp.maxScreenRow];
+        mapTileNum = new int[gp.getMaxScreenCol()][gp.getMaxScreenRow()];
 
         getTileimage();
         loadMap("/maps/level01.txt");
@@ -33,15 +33,35 @@ public class TileManager {
 
             tile[1] = new Tile();
             tile[1].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall_01.png"));
+            tile[1].collision = true;
 
             tile[2] = new Tile();
             tile[2].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall_02.png"));
+            tile[2].collision = true;
 
             tile[3] = new Tile();
             tile[3].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall_03.png"));
+            tile[3].collision = true;
 
             tile[4] = new Tile();
             tile[4].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall_04.png"));
+            tile[4].collision = true;
+
+            tile[5] = new Tile();
+            tile[5].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_01.png"));
+            tile[5].collision = true;
+
+            tile[6] = new Tile();
+            tile[6].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_02.png"));
+            tile[6].collision = true;
+
+            tile[7] = new Tile();
+            tile[7].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_03.png"));
+            tile[7].collision = true;
+
+            tile[8] = new Tile();
+            tile[8].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_04.png"));
+            tile[8].collision = true;
         }catch(IOException e) {
             e.printStackTrace();
         }
@@ -54,10 +74,10 @@ public class TileManager {
 
             int col = 0;
             int row = 0;
-            while(col < gp.maxScreenCol && row < gp.maxScreenRow) {
+            while(col < gp.getMaxScreenCol() && row < gp.getMaxScreenRow()) {
                 String line = br.readLine();
 
-                while(col < gp.maxScreenCol) {
+                while(col < gp.getMaxScreenCol()) {
                     String numbers[] = line.split(" ");
 
                     int num = Integer.parseInt(numbers[col]);
@@ -65,7 +85,7 @@ public class TileManager {
                     mapTileNum[col][row] = num;
                     col++;
                 }
-                if(col == gp.maxScreenCol) {
+                if(col == gp.getMaxScreenCol()) {
                     col = 0;
                     row++;
                 }
@@ -83,19 +103,19 @@ public class TileManager {
         int x = 0;
         int y = 0;
 
-        while(col < gp.maxScreenCol && row < gp.maxScreenRow) {
+        while(col < gp.getMaxScreenCol() && row < gp.getMaxScreenRow()) {
 
             int tileNum = mapTileNum[col][row];
 
-            g2.drawImage(tile[tileNum].image, x, y, gp.tileSize, gp.tileSize, null);
+            g2.drawImage(tile[tileNum].image, x, y, gp.getTileSize(), gp.getTileSize(), null);
             col++;
-            x += gp.tileSize;
+            x += gp.getTileSize();
 
-            if(col == gp.maxScreenCol) {
+            if(col == gp.getMaxScreenCol()) {
                 col = 0;
                 x = 0;
                 row++;
-                y += gp.tileSize;
+                y += gp.getTileSize();
             }
         }
     }

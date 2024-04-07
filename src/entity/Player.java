@@ -10,20 +10,22 @@ import java.io.IOException;
 
 public class Player extends Entity {
 
-    GamePanel gp;
-    KeyHandler keyH;
+    private GamePanel gp;
+    private KeyHandler keyH;
 
     public Player(GamePanel gp, KeyHandler keyH) {
         this.gp = gp;
         this.keyH = keyH;
+
+        solidArea = new Rectangle(20, 42, 20, 15);
 
         setDefaultValues();
         getPlayerImage();
     }
 
     public void setDefaultValues() {
-        x = gp.tileSize * 1;
-        y = gp.tileSize * 1;
+        x = gp.getTileSize() * 1;
+        y = gp.getTileSize() * 1;
         speed = 4;
         direction = "static";
     }
@@ -49,23 +51,41 @@ public class Player extends Entity {
 
     public void update() {
 
-        if(keyH.upPressed || keyH.downPressed || keyH.leftPressed || keyH.rightPressed) {
+        if(keyH.isUpPressed() || keyH.isDownPressed() || keyH.isLeftPressed() || keyH.isRightPressed()) {
 
-            if(keyH.upPressed) {
+            if(keyH.isUpPressed()) {
                 direction = "up";
-                y -= speed;
             }
-            else if(keyH.downPressed) {
+            else if(keyH.isDownPressed()) {
                 direction = "down";
-                y += speed;
             }
-            else if(keyH.leftPressed) {
+            else if(keyH.isLeftPressed()) {
                 direction = "left";
-                x -= speed;
             }
-            else if(keyH.rightPressed) {
+            else if(keyH.isRightPressed()) {
                 direction = "right";
-                x  += speed;
+            }
+
+            //CHECK TILE COLLISION
+            collisionOn = false;
+            gp.getcChecker().checkTile(this);
+
+            //IF COLLISION IS FALSE, PLAYER CAN MOVE
+            if(collisionOn == false) {
+                switch (direction) {
+                    case "up":
+                        y -= speed;
+                        break;
+                    case "down":
+                        y += speed;
+                        break;
+                    case "left":
+                        x -= speed;
+                        break;
+                    case "right":
+                        x  += speed;
+                        break;
+                }
             }
 
             spriteCounter++;
@@ -137,7 +157,7 @@ public class Player extends Entity {
                 break;
         }
 
-        g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
+        g2.drawImage(image, x, y, gp.getTileSize(), gp.getTileSize(), null);
 
     }
 }
