@@ -1,4 +1,4 @@
-package tiles;
+package model.tiles;
 
 import java.awt.image.BufferedImage;
 
@@ -9,5 +9,9 @@ public class Tile {
 
     public boolean isCollision() {
         return collision;
+    }
+
+    public BufferedImage getImage() {
+        return image;
     }
 }

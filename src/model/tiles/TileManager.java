@@ -1,9 +1,7 @@
-package tiles;
-
-import Main.GamePanel;
+package model.tiles;
 
 import javax.imageio.ImageIO;
-import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,18 +9,13 @@ import java.io.InputStreamReader;
 
 public class TileManager {
 
-    GamePanel gp;
     public Tile[] tile;
-    public int mapTileNum[][];
 
-    public TileManager(GamePanel gp) {
-        this.gp = gp;
+    public TileManager() {
 
         tile = new Tile[10];
-        mapTileNum = new int[gp.getMaxScreenCol()][gp.getMaxScreenRow()];
 
         getTileimage();
-        loadMap("/maps/level01.txt");
     }
 
     public void getTileimage() {
@@ -67,17 +60,18 @@ public class TileManager {
         }
     }
 
-    public void loadMap(String filePath) {
+    public int[][] loadMap(String filePath, int maxScreenCol, int maxScreenRow) {
+        int mapTileNum[][] = new int[maxScreenCol][maxScreenRow];
         try {
             InputStream is = getClass().getResourceAsStream(filePath);
             BufferedReader br = new BufferedReader(new InputStreamReader(is));
 
             int col = 0;
             int row = 0;
-            while(col < gp.getMaxScreenCol() && row < gp.getMaxScreenRow()) {
+            while(col < maxScreenCol && row < maxScreenRow) {
                 String line = br.readLine();
 
-                while(col < gp.getMaxScreenCol()) {
+                while(col < maxScreenCol) {
                     String numbers[] = line.split(" ");
 
                     int num = Integer.parseInt(numbers[col]);
@@ -85,38 +79,26 @@ public class TileManager {
                     mapTileNum[col][row] = num;
                     col++;
                 }
-                if(col == gp.getMaxScreenCol()) {
+                if(col == maxScreenCol) {
                     col = 0;
                     row++;
                 }
             }
             br.close();
+
+            return mapTileNum;
         }catch(Exception e) {
-
-        }
-    }
-
-    public void draw(Graphics2D g2) {
-
-        int col = 0;
-        int row = 0;
-        int x = 0;
-        int y = 0;
-
-        while(col < gp.getMaxScreenCol() && row < gp.getMaxScreenRow()) {
-
-            int tileNum = mapTileNum[col][row];
-
-            g2.drawImage(tile[tileNum].image, x, y, gp.getTileSize(), gp.getTileSize(), null);
-            col++;
-            x += gp.getTileSize();
-
-            if(col == gp.getMaxScreenCol()) {
-                col = 0;
-                x = 0;
-                row++;
-                y += gp.getTileSize();
+            for(int i = 0; i < maxScreenCol; i++) {
+                for(int j = 0; j < maxScreenRow; j++) {
+                    mapTileNum[i][j] = 0;
+                }
             }
+            return mapTileNum;
         }
     }
+
+    public BufferedImage getTileIndex(int index) {
+        return tile[index].getImage();
+    }
+
 }

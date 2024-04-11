@@ -1,7 +1,7 @@
-package entity;
+package model.entity;
 
-import Main.GamePanel;
-import Main.KeyHandler;
+import view.GamePanel;
+import controller.KeyHandler;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -10,23 +10,15 @@ import java.io.IOException;
 
 public class Player extends Entity {
 
-    private GamePanel gp;
-    private KeyHandler keyH;
 
-    public Player(GamePanel gp, KeyHandler keyH) {
-        this.gp = gp;
-        this.keyH = keyH;
+    public Player() {
 
         solidArea = new Rectangle(20, 42, 20, 15);
-
-        setDefaultValues();
         getPlayerImage();
     }
 
-    public void setDefaultValues() {
-        x = gp.getTileSize() * 1;
-        y = gp.getTileSize() * 1;
-        speed = 4;
+    public void setDefaultValues(int speed) {
+        this.speed = speed;
         direction = "static";
     }
 
@@ -37,7 +29,7 @@ public class Player extends Entity {
             up2 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_2.png"));
             up3 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_3.png"));
             down1 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_1.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_2.png"));;
+            down2 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_2.png"));
             down3 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_3.png"));
             left1 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_1.png"));
             left2 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_2.png"));
@@ -48,66 +40,11 @@ public class Player extends Entity {
         }
     }
 
-
-    public void update() {
-
-        if(keyH.isUpPressed() || keyH.isDownPressed() || keyH.isLeftPressed() || keyH.isRightPressed()) {
-
-            if(keyH.isUpPressed()) {
-                direction = "up";
-            }
-            else if(keyH.isDownPressed()) {
-                direction = "down";
-            }
-            else if(keyH.isLeftPressed()) {
-                direction = "left";
-            }
-            else if(keyH.isRightPressed()) {
-                direction = "right";
-            }
-
-            //CHECK TILE COLLISION
-            collisionOn = false;
-            gp.getcChecker().checkTile(this);
-
-            //IF COLLISION IS FALSE, PLAYER CAN MOVE
-            if(collisionOn == false) {
-                switch (direction) {
-                    case "up":
-                        y -= speed;
-                        break;
-                    case "down":
-                        y += speed;
-                        break;
-                    case "left":
-                        x -= speed;
-                        break;
-                    case "right":
-                        x  += speed;
-                        break;
-                }
-            }
-
-            spriteCounter++;
-            if(spriteCounter > 12) {
-                if(spriteNum != 4) {
-                    spriteNum++;
-                }
-                else {
-                    spriteNum = 1;
-                }
-                spriteCounter = 0;
-            }
-        }
-        else {
-            direction = "static";
-        }
-    }
-    public void draw(Graphics2D g2) {
+    public BufferedImage getImage(String direct) {
 
         BufferedImage image = null;
 
-        switch(direction) {
+        switch (direct) {
             case "up":
                 if(spriteNum == 1) {
                     image = up1;
@@ -157,7 +94,7 @@ public class Player extends Entity {
                 break;
         }
 
-        g2.drawImage(image, x, y, gp.getTileSize(), gp.getTileSize(), null);
-
+        return image;
     }
+
 }

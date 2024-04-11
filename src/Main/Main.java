@@ -1,5 +1,7 @@
 package Main;
 
+import view.GamePanel;
+
 import javax.swing.*;
 
 public class Main {
