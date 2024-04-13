@@ -12,13 +12,11 @@ public class Player extends Entity {
 
 
     public Player() {
-
-        solidArea = new Rectangle(20, 42, 20, 15);
         getPlayerImage();
     }
 
-    public void setDefaultValues(int speed) {
-        this.speed = speed;
+    public void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle) {
+        this.solidArea = new Rectangle(xRectangle, yRectangle, widthRectangle, heightRectangle);
         direction = "static";
     }
 

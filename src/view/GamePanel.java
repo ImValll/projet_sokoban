@@ -1,6 +1,7 @@
 package view;
 
 import controller.KeyHandler;
+import model.entity.Block;
 import model.entity.Player;
 import model.CollisionChecker;
 import model.tiles.TileManager;
@@ -31,10 +32,11 @@ public class GamePanel extends JPanel implements Runnable {
     private Thread gameThread;
     private CollisionChecker cChecker = new CollisionChecker();
     private Player player = new Player();
-    private int xPlayer;
-    private int yPlayer;
+    private Block block = new Block();
+    private int entityTab[][];
     private int mapTileNum[][];
     private int entityMap[][];
+    private int nbrEntity;
 
     private int numLevel;
 
@@ -54,9 +56,16 @@ public class GamePanel extends JPanel implements Runnable {
             entityMap = getSettings("/maps/level01Entity.txt");
             mapTileNum = tileM.loadMap("/maps/level01.txt", maxScreenCol, maxScreenRow);
         }
-        this.xPlayer = entityMap[0][1] * tileSize;
-        this.yPlayer = entityMap[0][2] * tileSize;
-        player.setDefaultValues(entityMap[0][3]);
+        entityTab = new int[nbrEntity][3];
+
+
+        for(int i = 0; i < nbrEntity; i++) {
+            entityTab[i][0] = entityMap[i][1] * tileSize;
+            entityTab[i][1] = entityMap[i][2] * tileSize;
+            entityTab[i][2] = entityMap[i][3];
+        }
+        player.setDefaultValues(20, 42, 20, 15);
+        block.setDefaultValues(0, 0, tileSize, tileSize);
     }
 
     public void startGameThread() {
@@ -92,10 +101,11 @@ public class GamePanel extends JPanel implements Runnable {
                     entityMap[i][3] = Integer.parseInt(items[3]);
                 }
                 else {
-                    entityMap[i][3] = 1;
+                    entityMap[i][3] = tileSize;
                 }
             }
             br.close();
+            nbrEntity = entityMap.length;
             return entityMap;
         }catch(Exception e) {
             int entityMap[][] = new int[0][0];
@@ -141,6 +151,7 @@ public class GamePanel extends JPanel implements Runnable {
         Graphics2D g2 = (Graphics2D)g;
         drawTiles(g2);
         drawPlayer(g2);
+        drawBlock(g2);
         g2.dispose();
     }
 
@@ -188,8 +199,13 @@ public class GamePanel extends JPanel implements Runnable {
             image = player.getImage("static");
         }
 
-        g2.drawImage(image, xPlayer, yPlayer, tileSize, tileSize, null);
+        g2.drawImage(image, entityTab[0][0], entityTab[0][1], tileSize, tileSize, null);
 
+    }
+
+    public void drawBlock(Graphics2D g2) {
+        BufferedImage image = block.getImage();
+        g2.drawImage(image, entityTab[1][0], entityTab[1][1], tileSize, tileSize, null);
     }
 
 
@@ -211,22 +227,94 @@ public class GamePanel extends JPanel implements Runnable {
             }
 
             //CHECK TILE COLLISION
-            boolean collisionOn = false;
-            collisionOn = cChecker.checkTile(player, xPlayer, yPlayer, tileSize, tileM, mapTileNum);
+            boolean collisionOn;
+            collisionOn = cChecker.checkTile(player, entityTab[0], tileSize, tileM, mapTileNum);
 
             if(collisionOn == false) {
+                int playerLeftWorldX = (entityTab[0][0] + player.getSolidArea().x);
+                int playerRightWorldX = (entityTab[0][0] + player.getSolidArea().x + player.getSolidArea().width);
+                int playerTopWorldY = (entityTab[0][1] + player.getSolidArea().y);
+                int playerBottomWorldY = (entityTab[0][1] + player.getSolidArea().y + player.getSolidArea().height);
+
                 switch(player.getDirection()) {
                     case "up":
-                        yPlayer -= player.getSpeed();
+
+                        if((playerTopWorldY - entityTab[0][2] > entityTab[1][1] &&
+                                playerTopWorldY - entityTab[0][2] < entityTab[1][1] + tileSize &&
+                                playerLeftWorldX > entityTab[1][0] &&
+                                playerLeftWorldX < entityTab[1][0] + tileSize) ||
+                                (playerTopWorldY - entityTab[0][2] > entityTab[1][1] &&
+                                playerTopWorldY - entityTab[0][2] < entityTab[1][1] + tileSize &&
+                                playerRightWorldX > entityTab[1][0] &&
+                                playerRightWorldX < entityTab[1][0] + tileSize)) {
+                            if(!cChecker.checkBlock(block, entityTab[1], tileSize, tileM, mapTileNum, player.getDirection())) {
+                                entityTab[0][1] -= entityTab[0][2];
+                                entityTab[1][1] -= entityTab[1][2];
+                            }
+                        }
+                        else {
+                            entityTab[0][1] -= entityTab[0][2];
+                        }
                         break;
                     case "down":
-                        yPlayer += player.getSpeed();
+
+                        if((playerBottomWorldY + entityTab[0][2] > entityTab[1][1] &&
+                                playerBottomWorldY + entityTab[0][2] < entityTab[1][1] + tileSize &&
+                                playerLeftWorldX > entityTab[1][0] &&
+                                playerLeftWorldX < entityTab[1][0] + tileSize) ||
+                                (playerBottomWorldY + entityTab[0][2] > entityTab[1][1] &&
+                                playerBottomWorldY + entityTab[0][2] < entityTab[1][1] + tileSize &&
+                                playerRightWorldX > entityTab[1][0] &&
+                                playerRightWorldX < entityTab[1][0] + tileSize)) {
+                            if(!cChecker.checkBlock(block, entityTab[1], tileSize, tileM, mapTileNum, player.getDirection())) {
+                                entityTab[0][1] += entityTab[0][2];
+                                entityTab[1][1] += entityTab[1][2];
+                            }
+                        }
+                        else {
+                            entityTab[0][1] += entityTab[0][2];
+                        }
+
                         break;
                     case "left":
-                        xPlayer -= player.getSpeed();
+
+                        if((playerTopWorldY > entityTab[1][1] &&
+                                playerTopWorldY < entityTab[1][1] + tileSize &&
+                                playerLeftWorldX - entityTab[0][2] > entityTab[1][0] &&
+                                playerLeftWorldX - entityTab[0][2] < entityTab[1][0] + tileSize) ||
+                                (playerBottomWorldY > entityTab[1][1] &&
+                                playerBottomWorldY < entityTab[1][1] + tileSize &&
+                                playerLeftWorldX - entityTab[0][2] > entityTab[1][0] &&
+                                playerLeftWorldX - entityTab[0][2] < entityTab[1][0] + tileSize)) {
+                            if(!cChecker.checkBlock(block, entityTab[1], tileSize, tileM, mapTileNum, player.getDirection())) {
+                                entityTab[0][0] -= entityTab[0][2];
+                                entityTab[1][0] -= entityTab[1][2];
+                            }
+                        }
+                        else {
+                            entityTab[0][0] -= entityTab[0][2];
+                        }
+
                         break;
                     case "right":
-                        xPlayer  += player.getSpeed();
+
+                        if((playerTopWorldY > entityTab[1][1] &&
+                                playerTopWorldY < entityTab[1][1] + tileSize &&
+                                playerRightWorldX + entityTab[0][2] > entityTab[1][0] &&
+                                playerRightWorldX + entityTab[0][2] < entityTab[1][0] + tileSize) ||
+                                (playerBottomWorldY > entityTab[1][1] &&
+                                playerBottomWorldY < entityTab[1][1] + tileSize &&
+                                playerRightWorldX + entityTab[0][2] > entityTab[1][0] &&
+                                playerRightWorldX + entityTab[0][2] < entityTab[1][0] + tileSize)) {
+                            if(!cChecker.checkBlock(block, entityTab[1], tileSize, tileM, mapTileNum, player.getDirection())) {
+                                entityTab[0][0]  += entityTab[0][2];
+                                entityTab[1][0] += entityTab[1][2];
+                            }
+                        }
+                        else {
+                            entityTab[0][0]  += entityTab[0][2];
+                        }
+
                         break;
                 }
             }

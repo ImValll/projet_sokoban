@@ -8,7 +8,6 @@ import java.io.InputStreamReader;
 
 public class Entity {
 
-    protected int speed;
 
     protected BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, right1, right2;
     protected String direction;
@@ -18,9 +17,6 @@ public class Entity {
     protected Rectangle solidArea;
     protected boolean collisionOn = false;
 
-    public int getSpeed() {
-        return speed;
-    }
 
     public String getDirection() {
         return direction;
