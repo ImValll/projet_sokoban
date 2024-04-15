@@ -6,6 +6,9 @@ import model.entity.Entity;
 
 public class CollisionChecker {
 
+    /**
+     * Constructeur du checker de collision
+     */
     public CollisionChecker() {
     }
 
