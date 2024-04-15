@@ -24,7 +24,7 @@ public class Block extends Entity {
     public void getBlockImage() {
 
         try {
-            up1 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_1.png"));
+            up1 = ImageIO.read(getClass().getResourceAsStream("/entity/block_01.png"));
         }catch(IOException e) {
             e.printStackTrace();
         }

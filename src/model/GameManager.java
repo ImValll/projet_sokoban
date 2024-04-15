@@ -52,7 +52,7 @@ public class GameManager {
             entityTab[i][2] = entityMap[i][3];
         }
         player.setDefaultValues(20, 42, 20, 15);
-        block.setDefaultValues(0, 0, tileSize, tileSize);
+        block.setDefaultValues(1, 1, tileSize - 2, tileSize - 2);
     }
 
     /**

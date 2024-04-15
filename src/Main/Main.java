@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) {
         JFrame window = new JFrame();   // La fenêtre
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
-        window.setTitle("SEAU KO BANC"); // Définit le titre de la fenêtre
+        window.setTitle("SEAU CO BANC"); // Définit le titre de la fenêtre
 
         // Crée un GamePanel (un JPanel) et l'ajoute à la fenêtre
         GamePanel gamepanel = new GamePanel();

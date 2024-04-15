@@ -1,8 +1,5 @@
 package model.entity;
 
-import view.GamePanel;
-import controller.KeyHandler;
-
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -23,16 +20,16 @@ public class Player extends Entity {
     public void getPlayerImage() {
 
         try {
-            up1 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_1.png"));
-            up2 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_2.png"));
-            up3 = ImageIO.read(getClass().getResourceAsStream("/player/player_up_3.png"));
-            down1 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_1.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_2.png"));
-            down3 = ImageIO.read(getClass().getResourceAsStream("/player/player_down_3.png"));
-            left1 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_1.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/player/player_left_2.png"));
-            right1 = ImageIO.read(getClass().getResourceAsStream("/player/player_right_1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/player/player_right_2.png"));
+            up1 = ImageIO.read(getClass().getResourceAsStream("/entity/player_up_01.png"));
+            up2 = ImageIO.read(getClass().getResourceAsStream("/entity/player_up_02.png"));
+            up3 = ImageIO.read(getClass().getResourceAsStream("/entity/player_up_03.png"));
+            down1 = ImageIO.read(getClass().getResourceAsStream("/entity/player_down_01.png"));
+            down2 = ImageIO.read(getClass().getResourceAsStream("/entity/player_down_02.png"));
+            down3 = ImageIO.read(getClass().getResourceAsStream("/entity/player_down_03.png"));
+            left1 = ImageIO.read(getClass().getResourceAsStream("/entity/player_left_01.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/entity/player_left_02.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("/entity/player_right_01.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/entity/player_right_02.png"));
         }catch(IOException e) {
             e.printStackTrace();
         }
