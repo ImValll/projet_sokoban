@@ -310,18 +310,88 @@ public class GameManager {
     }
 
     public void updateBlock(String direction, int i) {
+        int oldTileBlock;
+        int tileBlock;
         switch (direction) {
             case "up":
+                oldTileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (oldTileBlock == 9) {
+                    nbrFinish--;
+                }
+
                 entityTabSettings[i][1] -= entityTabSettings[i][2];
+
+                tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (tileBlock == 9) {
+                    nbrFinish++;
+                }
+
+                if(nbrFinish == nbrBlock) {
+                    mapTileNum[col - 1][6] = 10;
+                }
+                else {
+                    mapTileNum[col - 1][6] = 2;
+                }
                 break;
             case "down":
+                oldTileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (oldTileBlock == 9) {
+                    nbrFinish--;
+                }
+
                 entityTabSettings[i][1] += entityTabSettings[i][2];
+
+                tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (tileBlock == 9) {
+                    nbrFinish++;
+                }
+
+                if(nbrFinish == nbrBlock) {
+                    mapTileNum[col - 1][6] = 10;
+                }
+                else {
+                    mapTileNum[col - 1][6] = 2;
+                }
                 break;
             case "left":
+                oldTileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (oldTileBlock == 9) {
+                    nbrFinish--;
+                }
+
                 entityTabSettings[i][0] -= entityTabSettings[i][2];
+
+                tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (tileBlock == 9) {
+                    nbrFinish++;
+                }
+
+                if(nbrFinish == nbrBlock) {
+                    mapTileNum[col - 1][6] = 10;
+                }
+                else {
+                    mapTileNum[col - 1][6] = 2;
+                }
                 break;
             case "right":
+                oldTileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (oldTileBlock == 9) {
+                    nbrFinish--;
+                }
+
                 entityTabSettings[i][0] += entityTabSettings[i][2];
+
+                tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
+                if (tileBlock == 9) {
+                    nbrFinish++;
+                }
+
+                if(nbrFinish == nbrBlock) {
+                    mapTileNum[col - 1][6] = 10;
+                }
+                else {
+                    mapTileNum[col - 1][6] = 2;
+                }
                 break;
         }
     }
