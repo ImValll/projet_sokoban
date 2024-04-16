@@ -6,6 +6,8 @@ public class Tile {
 
     protected BufferedImage image;
     protected boolean collision = false;
+    protected boolean finish = false;
+    protected boolean exit = false;
 
     public boolean isCollision() {
         return collision;

@@ -1,6 +1,7 @@
 package model;
 
 import model.entity.Block;
+import model.entity.Player;
 import model.tiles.TileManager;
 import model.entity.Entity;
 
@@ -66,7 +67,97 @@ public class CollisionChecker {
         return collison;
     }
 
-    public Boolean checkBlock(Block block, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][], String direction) {
+    public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int entity1Coordinate[], int entity2Coordinate[], int tileSize) {
+
+        boolean collision = false;
+
+        int entity1LeftWorldX = (entity1Coordinate[0] + entity1.getSolidArea().x);
+        int entity1RightWorldX = (entity1Coordinate[0] + entity1.getSolidArea().x + entity1.getSolidArea().width);
+        int entity1TopWorldY = (entity1Coordinate[1] + entity1.getSolidArea().y);
+        int entity1BottomWorldY = (entity1Coordinate[1] + entity1.getSolidArea().y + entity1.getSolidArea().height);
+
+
+        int entity2LeftWorldX;
+        int entity2RightWorldX;
+        int entity2TopWorldY;
+        int entity2BottomWorldY;
+
+        if(entity2 instanceof Block) {
+            entity2LeftWorldX = (entity2Coordinate[0] + entity2.getSolidArea().x - 1);
+            entity2RightWorldX = (entity2Coordinate[0] + entity2.getSolidArea().x - 1 + entity2.getSolidArea().width + 2);
+            entity2TopWorldY = (entity2Coordinate[1] + entity2.getSolidArea().y - 1);
+            entity2BottomWorldY = (entity2Coordinate[1] + entity2.getSolidArea().y - 1 + entity2.getSolidArea().height + 2);
+        }
+        else {
+            entity2LeftWorldX = (entity2Coordinate[0] + entity2.getSolidArea().x);
+            entity2RightWorldX = (entity2Coordinate[0] + entity2.getSolidArea().x + entity2.getSolidArea().width);
+            entity2TopWorldY = (entity2Coordinate[1] + entity2.getSolidArea().y);
+            entity2BottomWorldY = (entity2Coordinate[1] + entity2.getSolidArea().y + entity2.getSolidArea().height);
+        }
+
+        switch (direction) {
+            case "up":
+
+                if ((entity1TopWorldY - entity1Coordinate[2] > entity2TopWorldY &&
+                        entity1TopWorldY - entity1Coordinate[2] < entity2BottomWorldY &&
+                        entity1LeftWorldX > entity2LeftWorldX &&
+                        entity1LeftWorldX < entity2RightWorldX) ||
+                        (entity1TopWorldY - entity1Coordinate[2] > entity2TopWorldY &&
+                                entity1TopWorldY - entity1Coordinate[2] < entity2BottomWorldY &&
+                                entity1RightWorldX > entity2LeftWorldX &&
+                                entity1RightWorldX < entity2RightWorldX)) {
+                    collision = true;
+                }
+
+                break;
+            case "down":
+
+                if ((entity1BottomWorldY + entity1Coordinate[2] > entity2TopWorldY &&
+                        entity1BottomWorldY + entity1Coordinate[2] < entity2BottomWorldY &&
+                        entity1LeftWorldX > entity2LeftWorldX &&
+                        entity1LeftWorldX < entity2RightWorldX) ||
+                        (entity1BottomWorldY + entity1Coordinate[2] > entity2TopWorldY &&
+                                entity1BottomWorldY + entity1Coordinate[2] < entity2BottomWorldY &&
+                                entity1RightWorldX > entity2LeftWorldX &&
+                                entity1RightWorldX < entity2RightWorldX)) {
+                    collision = true;
+                }
+
+                break;
+            case "left":
+
+                if ((entity1TopWorldY > entity2TopWorldY &&
+                        entity1TopWorldY < entity2BottomWorldY &&
+                        entity1LeftWorldX - entity1Coordinate[2] > entity2LeftWorldX &&
+                        entity1LeftWorldX - entity1Coordinate[2] < entity2RightWorldX) ||
+                        (entity1BottomWorldY > entity2TopWorldY &&
+                                entity1BottomWorldY < entity2BottomWorldY &&
+                                entity1LeftWorldX - entity1Coordinate[2] > entity2LeftWorldX &&
+                                entity1LeftWorldX - entity1Coordinate[2] < entity2RightWorldX)) {
+                    collision = true;
+                }
+
+                break;
+            case "right":
+
+                if ((entity1TopWorldY > entity2TopWorldY &&
+                        entity1TopWorldY < entity2BottomWorldY &&
+                        entity1RightWorldX + entity1Coordinate[2] > entity2LeftWorldX &&
+                        entity1RightWorldX + entity1Coordinate[2] < entity2RightWorldX) ||
+                        (entity1BottomWorldY > entity2TopWorldY &&
+                                entity1BottomWorldY < entity2BottomWorldY &&
+                                entity1RightWorldX + entity1Coordinate[2] > entity2LeftWorldX &&
+                                entity1RightWorldX + entity1Coordinate[2] < entity2RightWorldX)) {
+                    collision = true;
+                }
+
+                break;
+        }
+
+        return collision;
+    }
+
+    public boolean checkBlock(Entity block, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][], String direction) {
         int entityLeftWorldX = entityCoordinate[0] + block.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + block.getSolidArea().x + block.getSolidArea().width;
         int entityTopWorldY = entityCoordinate[1] + block.getSolidArea().y;

@@ -12,6 +12,7 @@ public class Player extends Entity {
         getPlayerImage();
     }
 
+    @Override
     public void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle) {
         this.solidArea = new Rectangle(xRectangle, yRectangle, widthRectangle, heightRectangle);
         direction = "static";
@@ -35,6 +36,7 @@ public class Player extends Entity {
         }
     }
 
+    @Override
     public BufferedImage getImage(String direct) {
 
         BufferedImage image = null;

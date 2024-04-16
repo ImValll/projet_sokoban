@@ -13,7 +13,7 @@ public class TileManager {
 
     public TileManager() {
 
-        tile = new Tile[10];
+        tile = new Tile[11];
 
         getTileimage();
     }
@@ -55,6 +55,14 @@ public class TileManager {
             tile[8] = new Tile();
             tile[8].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_04.png"));
             tile[8].collision = true;
+
+            tile[9] = new Tile();
+            tile[9].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_04.png"));
+            tile[9].finish = true;
+
+            tile[10] = new Tile();
+            tile[10].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_04.png"));
+            tile[10].exit = true;
         }catch(IOException e) {
             e.printStackTrace();
         }

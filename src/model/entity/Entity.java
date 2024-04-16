@@ -6,7 +6,7 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-public class Entity {
+public abstract class Entity {
 
 
     protected BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, right1, right2;
@@ -30,6 +30,17 @@ public class Entity {
         return solidArea;
     }
 
+    public void setDefaultValues() {
+
+    }
+
+    public BufferedImage getImage(String string) {
+        return null;
+    }
+    public BufferedImage getImage() {
+        return null;
+    }
+
     public void setCollisionOn(boolean collisionOn) {
         this.collisionOn = collisionOn;
     }
@@ -49,4 +60,6 @@ public class Entity {
     public void setSpriteCounter(int spriteCounter) {
         this.spriteCounter = spriteCounter;
     }
+
+    public abstract void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle);
 }

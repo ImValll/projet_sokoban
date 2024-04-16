@@ -3,6 +3,7 @@ package view;
 import controller.KeyHandler;
 import model.GameManager;
 import model.entity.Block;
+import model.entity.Entity;
 import model.entity.Player;
 import model.CollisionChecker;
 import model.tiles.TileManager;
@@ -162,8 +163,12 @@ public class GamePanel extends JPanel implements Runnable {
      * @param g2 Paramètre graphique
      */
     public void drawBlock(Graphics2D g2) {
-        BufferedImage image = gameM.getBlock().getImage();
-        g2.drawImage(image, gameM.getEntityTab()[1][0], gameM.getEntityTab()[1][1], tileSize, tileSize, null);
+        Entity blockTab[] = gameM.getBlock();
+
+        for(int i = 0; i < blockTab.length; i++) {
+            BufferedImage image = blockTab[i].getImage();
+            g2.drawImage(image, gameM.getBlockSettings()[i][0], gameM.getBlockSettings()[i][1], tileSize, tileSize, null);
+        }
     }
 
 

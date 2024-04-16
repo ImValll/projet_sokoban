@@ -16,6 +16,7 @@ public class Block extends Entity {
         getBlockImage();
     }
 
+    @Override
     public void setDefaultValues(int xBlock, int yBlock, int widthBlock, int heightBlock) {
         solidArea = new Rectangle(xBlock, yBlock, widthBlock, heightBlock);
         direction = "static";
@@ -30,6 +31,7 @@ public class Block extends Entity {
         }
     }
 
+    @Override
     public BufferedImage getImage() {
         return up1;
     }
