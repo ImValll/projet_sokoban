@@ -136,23 +136,9 @@ public class GamePanel extends JPanel implements Runnable {
      */
     public void drawPlayer(Graphics2D g2) {
 
-        BufferedImage image = null;
+        BufferedImage image;
 
-        if(keyH.isUpPressed()) {
-                image = gameM.getPlayer().getImage("up");
-        }
-        else if(keyH.isDownPressed()) {
-            image = gameM.getPlayer().getImage("down");
-        }
-        else if(keyH.isLeftPressed()) {
-            image = gameM.getPlayer().getImage("left");
-        }
-        else if(keyH.isRightPressed()) {
-            image = gameM.getPlayer().getImage("right");
-        }
-        else {
-            image = gameM.getPlayer().getImage("static");
-        }
+        image = gameM.getPlayer().getImage(gameM.getPlayer().getDirection());
 
         g2.drawImage(image, gameM.getEntityTab()[0][0], gameM.getEntityTab()[0][1], tileSize, tileSize, null);
 
