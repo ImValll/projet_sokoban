@@ -3,6 +3,7 @@ package model;
 import model.entity.Block;
 import model.entity.Entity;
 import model.entity.Player;
+import model.tiles.SpecialTiles;
 import model.tiles.TileManager;
 import view.GamePanel;
 
@@ -18,16 +19,18 @@ public class GameManager {
 
     private TileManager tileM = new TileManager();
     private CollisionChecker cChecker = new CollisionChecker();
-    //private Player player = new Player();
-    //private Block block = new Block();
+	private FileReader fReader = new FileReader();
+
+	private int mapTileNum[][];             // Liste des cases lu dans le fichier txt du niveau
+	private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
 
     private int entityTabSettings[][];      // Liste des coordonnées et des vitesse des entités en jeu
-    private Entity entityTab[];                // Listes des entitéss en jeu
-    private int mapTileNum[][];             // Liste des cases lu dans le fichier txt du niveau
-    private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
+    private Entity entityTab[];             // Listes des entitéss en jeu
     private int nbrEntity;                  // Nombre d'entité en jeu dans le niveau
     private int nbrBlock;
     private int nbrFinish;
+
+	private SpecialTiles specialTilesTab[][];	// Liste des cases spéciales en jeu
 
     private int numLevel;           // Numéro du niveau
 
@@ -44,7 +47,7 @@ public class GameManager {
      */
     public void setSettings() {
         if(numLevel == 0) {
-            entityMap = getSettings("/maps/level01Entity.txt");
+            entityMap = fReader.getSettingsEntity("/maps/level01Entity.txt", tileSize, this);
             mapTileNum = tileM.loadMap("/maps/level01.txt", col, row);
         }
         entityTabSettings = new int[nbrEntity][3];
@@ -68,51 +71,6 @@ public class GameManager {
         }
 
         nbrFinish = 0;
-    }
-
-    /**
-     * Récupère le design de la map du niveau dans le txt correspondant
-     * @param filePath Chemin du txt du niveau choisis
-     * @return Renvoie la map du niveau dans un tableau à double entrée (si une erreur se produit, renvoie un tableau de taille [0][0]
-     */
-    public int[][] getSettings(String filePath) {
-        try {
-            InputStream is = getClass().getResourceAsStream(filePath);
-            BufferedReader br = new BufferedReader(new InputStreamReader(is));
-
-            int nbrLine = 0;
-            String line;
-            br.mark(8192);
-            while((line = br.readLine()) != null)
-            {
-                nbrLine++;
-            }
-            br.reset();
-
-            int entityMap[][] = new int[nbrLine][4];
-
-            for(int i = 0; i < nbrLine; i++) {
-                line = br.readLine();
-
-                String items[] = line.split(" ");
-
-                entityMap[i][0] = Integer.parseInt(items[0]);
-                entityMap[i][1] = Integer.parseInt(items[1]);
-                entityMap[i][2] = Integer.parseInt(items[2]);
-                if(items.length == 4) {
-                    entityMap[i][3] = Integer.parseInt(items[3]);
-                }
-                else {
-                    entityMap[i][3] = tileSize;
-                }
-            }
-            br.close();
-            nbrEntity = entityMap.length;
-            return entityMap;
-        }catch(Exception e) {
-            int entityMap[][] = new int[0][0];
-            return entityMap;
-        }
     }
 
     /**
@@ -330,7 +288,7 @@ public class GameManager {
                     mapTileNum[col - 1][6] = 10;
                 }
                 else {
-                    mapTileNum[col - 1][6] = 2;
+                    mapTileNum[col - 1][6] = 11;
                 }
                 break;
             case "down":
@@ -350,7 +308,7 @@ public class GameManager {
                     mapTileNum[col - 1][6] = 10;
                 }
                 else {
-                    mapTileNum[col - 1][6] = 2;
+                    mapTileNum[col - 1][6] = 11;
                 }
                 break;
             case "left":
@@ -370,7 +328,7 @@ public class GameManager {
                     mapTileNum[col - 1][6] = 10;
                 }
                 else {
-                    mapTileNum[col - 1][6] = 2;
+                    mapTileNum[col - 1][6] = 11;
                 }
                 break;
             case "right":
@@ -390,7 +348,7 @@ public class GameManager {
                     mapTileNum[col - 1][6] = 10;
                 }
                 else {
-                    mapTileNum[col - 1][6] = 2;
+                    mapTileNum[col - 1][6] = 11;
                 }
                 break;
         }
@@ -437,4 +395,8 @@ public class GameManager {
     public int[][] getEntityTab() {
         return entityTabSettings;
     }
+
+	public void setNbrEntity(int nbrEntity) {
+		this.nbrEntity = nbrEntity;
+	}
 }
