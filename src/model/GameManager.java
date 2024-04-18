@@ -23,14 +23,17 @@ public class GameManager {
 
 	private int mapTileNum[][];             // Liste des cases lu dans le fichier txt du niveau
 	private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
+    private int nbrBlock;
+    private int nbrFinish;
 
     private int entityTabSettings[][];      // Liste des coordonnées et des vitesse des entités en jeu
     private Entity entityTab[];             // Listes des entitéss en jeu
     private int nbrEntity;                  // Nombre d'entité en jeu dans le niveau
-    private int nbrBlock;
-    private int nbrFinish;
 
-	private SpecialTiles specialTilesTab[][];	// Liste des cases spéciales en jeu
+	private int specialTilesTabCoordonate[][];	// Liste des coordonnées des cases spéciales en jeu
+    private SpecialTiles specialTilesTab[];	// Liste des cases spéciales en jeu
+    private int specialTilesMap[][];              // Liste des cases spéciales lu dans le fichier txt du niveau
+    private int nbrSpecialTiles;
 
     private int numLevel;           // Numéro du niveau
 
@@ -49,9 +52,12 @@ public class GameManager {
         if(numLevel == 0) {
             entityMap = fReader.getSettingsEntity("/maps/level01Entity.txt", tileSize, this);
             mapTileNum = tileM.loadMap("/maps/level01.txt", col, row);
+            specialTilesMap = fReader.getSpecialTiles("/maps/level01Entity.txt", this);
         }
         entityTabSettings = new int[nbrEntity][3];
-        entityTab= new Entity[nbrEntity];
+        entityTab = new Entity[nbrEntity];
+        specialTilesTabCoordonate = new int[nbrSpecialTiles][2];
+        specialTilesTab = new SpecialTiles[nbrSpecialTiles];
 
 
         for(int i = 0; i < nbrEntity; i++) {
@@ -67,6 +73,24 @@ public class GameManager {
                 entityTab[i] = new Block();
                 entityTab[i].setDefaultValues(1, 1, tileSize - 2, tileSize - 2);
                 nbrBlock++;
+            }
+        }
+
+        int j = 0;
+        for (int i = 0; i < nbrSpecialTiles; i++) {
+            specialTilesTabCoordonate[j][0] = entityMap[i][1];
+            specialTilesTabCoordonate[j][1] = entityMap[i][2];
+            if (entityMap[i][0] == 0) {
+
+            }
+            j++;
+            if(entityMap[i][3] != -1) {
+                specialTilesTabCoordonate[j][0] = entityMap[i][4];
+                specialTilesTabCoordonate[j][1] = entityMap[i][5];
+                if (entityMap[i][3] == 0) {
+
+                }
+                j++;
             }
         }
 
@@ -399,4 +423,8 @@ public class GameManager {
 	public void setNbrEntity(int nbrEntity) {
 		this.nbrEntity = nbrEntity;
 	}
+
+    public void setNbrSpecialTiles(int nbrSpecialTiles) {
+        this.nbrSpecialTiles = nbrSpecialTiles;
+    }
 }

@@ -53,7 +53,7 @@ public class FileReader {
 		}
 	}
 
-	public int[][] getSpecialTiles(String filePath) {
+	public int[][] getSpecialTiles(String filePath, GameManager gM) {
 		try {
 			InputStream is = getClass().getResourceAsStream(filePath);
 			BufferedReader br = new BufferedReader(new InputStreamReader(is));
@@ -68,6 +68,7 @@ public class FileReader {
 			br.reset();
 
 			int specialTilesMap[][] = new int[nbrLine][4];
+			int nbrTiles = 0;
 
 			for(int i = 0; i < nbrLine; i++) {
 				line = br.readLine();
@@ -77,10 +78,12 @@ public class FileReader {
 				specialTilesMap[i][0] = Integer.parseInt(items[0]);
 				specialTilesMap[i][1] = Integer.parseInt(items[1]);
 				specialTilesMap[i][2] = Integer.parseInt(items[2]);
+				nbrTiles++;
 				if(items.length >= 4) {
 					specialTilesMap[i][3] = Integer.parseInt(items[3]);
 					specialTilesMap[i][4] = Integer.parseInt(items[4]);
 					specialTilesMap[i][5] = Integer.parseInt(items[5]);
+					nbrTiles++;
 				}
 				else {
 					specialTilesMap[i][3] = -1;
@@ -89,6 +92,7 @@ public class FileReader {
 				}
 			}
 			br.close();
+			gM.setNbrSpecialTiles(nbrTiles);
 			return specialTilesMap;
 		}catch(Exception e) {
 			int entityMap[][] = new int[0][0];
