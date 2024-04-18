@@ -1,10 +1,17 @@
 package controller;
 
+import model.GameManager;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
+    GameManager gM;
     private boolean upPressed, downPressed, leftPressed, rightPressed; // Booléen qui gère si les cases pour les mouvements sont appuyées
+
+    public KeyHandler(GameManager gM) {
+        this.gM = gM;
+    }
 
     /**
      * Si une case est tapée
@@ -23,16 +30,16 @@ public class KeyHandler implements KeyListener {
         int code = e.getKeyCode();
 
         if(code == KeyEvent.VK_Z || code == KeyEvent.VK_UP) {
-            upPressed = true;
+            gM.updatePlayer("up");
         }
         if(code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) {
-            downPressed = true;
+            gM.updatePlayer("down");
         }
         if(code == KeyEvent.VK_Q || code == KeyEvent.VK_LEFT) {
-            leftPressed = true;
+            gM.updatePlayer("left");
         }
         if(code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) {
-            rightPressed = true;
+            gM.updatePlayer("right");
         }
     }
 

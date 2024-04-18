@@ -3,6 +3,7 @@ package model;
 import model.entity.Block;
 import model.entity.Entity;
 import model.entity.Player;
+import model.tiles.PortalTiles;
 import model.tiles.SpecialTiles;
 import model.tiles.TileManager;
 import view.GamePanel;
@@ -81,14 +82,14 @@ public class GameManager {
             specialTilesTabCoordonate[j][0] = entityMap[i][1];
             specialTilesTabCoordonate[j][1] = entityMap[i][2];
             if (entityMap[i][0] == 0) {
-
+                specialTilesTab[j] = new PortalTiles();
             }
             j++;
             if(entityMap[i][3] != -1) {
                 specialTilesTabCoordonate[j][0] = entityMap[i][4];
                 specialTilesTabCoordonate[j][1] = entityMap[i][5];
                 if (entityMap[i][3] == 0) {
-
+                    specialTilesTab[j] = new PortalTiles();
                 }
                 j++;
             }
@@ -100,29 +101,18 @@ public class GameManager {
     /**
      * Fonction qui update les coordonnées des entités
      */
-    public void update(boolean upPressed, boolean downPressed, boolean leftPressed, boolean rightPressed) {
-        updatePlayer(upPressed, downPressed, leftPressed, rightPressed);
+    public void update(String direction) {
+        updatePlayer(direction);
     }
 
     /**
      * Met à jour les coordonnées du joueur
      */
-    public void updatePlayer(boolean upPressed, boolean downPressed, boolean leftPressed, boolean rightPressed) {
+    public void updatePlayer(String direction) {
 
-        if(upPressed || downPressed || leftPressed || rightPressed) {
+        if(true) {
 
-            if(upPressed) {
-                entityTab[0].setDirection("up");
-            }
-            else if(downPressed) {
-                entityTab[0].setDirection("down");
-            }
-            else if(leftPressed) {
-                entityTab[0].setDirection("left");
-            }
-            else if(rightPressed) {
-                entityTab[0].setDirection("right");
-            }
+            entityTab[0].setDirection(direction);
 
             //CHECK TILE COLLISION
             boolean collisionOn;

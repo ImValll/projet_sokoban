@@ -30,8 +30,8 @@ public class GamePanel extends JPanel implements Runnable {
     //FPS
     private int FPS = 60;
 
-    private KeyHandler keyH = new KeyHandler();
     private GameManager gameM = new GameManager(tileSize, maxScreenRow, maxScreenCol);
+    private KeyHandler keyH = new KeyHandler(gameM);
     private Thread gameThread;
     /**
      * Constructeur de la classe GamePanel
@@ -65,7 +65,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         while(gameThread != null) {
 
-            gameM.update(keyH.isUpPressed(), keyH.isDownPressed(), keyH.isLeftPressed(), keyH.isRightPressed());
+            //gameM.update(keyH.isUpPressed(), keyH.isDownPressed(), keyH.isLeftPressed(), keyH.isRightPressed());
 
             repaint();
 
