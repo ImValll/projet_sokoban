@@ -10,12 +10,14 @@ import model.tiles.TileManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-public class GamePanel extends JPanel implements Runnable {
+public class GamePanel extends JPanel {
 
     // SCREEN SETTINGS
     private final int originalTilesSize = 32;   //16x16 tile
@@ -48,43 +50,50 @@ public class GamePanel extends JPanel implements Runnable {
     /**
      * Démarre le thread qui va servir au rafraichissement de l'affichage
      */
-    public void startGameThread() {
-        gameThread = new Thread(this);
-        gameThread.start();
+    public void startGameTimer() {
+        Timer timer = new Timer(16, new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                repaint();
+            }
+        });
+        timer.start();
     }
 
 
     /**
      * Ce qu'il se passe quand le thread tourne
      */
-    @Override
-    public void run() {
-        double drawInterval = 1000000000/FPS; // 0.01666 seconds
-        //double drawInterval = 1000000000/2; //0.5 seconds
-        double nextDrawTime = System.nanoTime() + drawInterval;
 
-        while(gameThread != null) {
-
-            //gameM.update(keyH.isUpPressed(), keyH.isDownPressed(), keyH.isLeftPressed(), keyH.isRightPressed());
-
-            repaint();
-
-            try {
-                double remainingTime = nextDrawTime - System.nanoTime();
-                remainingTime = remainingTime/1000000;
-
-                if(remainingTime < 0) {
-                    remainingTime = 0;
-                }
-
-                Thread.sleep((long) remainingTime);
-
-                nextDrawTime += drawInterval;
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
+//    @Override
+//    public void run() {
+//        double drawInterval = 1000000000/FPS; // 0.01666 seconds
+//        //double drawInterval = 1000000000/2; //0.5 seconds
+//        double nextDrawTime = System.nanoTime() + drawInterval;
+//
+//        while(gameThread != null) {
+//
+//            //gameM.update(keyH.isUpPressed(), keyH.isDownPressed(), keyH.isLeftPressed(), keyH.isRightPressed());
+//
+//            repaint();
+//
+//            try {
+//                double remainingTime = nextDrawTime - System.nanoTime();
+//                remainingTime = remainingTime/1000000;
+//
+//                if(remainingTime < 0) {
+//                    remainingTime = 0;
+//                }
+//
+//                Thread.sleep((long) remainingTime);
+//
+//                nextDrawTime += drawInterval;
+//            } catch (InterruptedException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }
+//    }
 
     /**
      * Appelle les fonciton qui affiche la nouvelle grille après l'update des entités. Affiche dans l'ordre : les cases, le block, le joueur

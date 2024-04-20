@@ -19,6 +19,6 @@ public class Main {
         window.setLocationRelativeTo(null); // Définit la position relative de la fenêtre sur l'écran
         window.setVisible(true);    // Rend la fenêtre visible
 
-        gamepanel.startGameThread();        // Démarre le thread pour le rafraichissement
+        gamepanel.startGameTimer();        // Démarre le thread pour le rafraichissement
     }
 }

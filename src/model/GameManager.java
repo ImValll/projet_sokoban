@@ -79,18 +79,19 @@ public class GameManager {
 
         int j = 0;
         for (int i = 0; i < nbrSpecialTiles; i++) {
-            specialTilesTabCoordonate[j][0] = entityMap[i][1];
-            specialTilesTabCoordonate[j][1] = entityMap[i][2];
-            if (entityMap[i][0] == 0) {
+            specialTilesTabCoordonate[j][0] = specialTilesMap[i][1];
+            specialTilesTabCoordonate[j][1] = specialTilesMap[i][2];
+            if (specialTilesMap[i][0] == 0) {
                 specialTilesTab[j] = new PortalTiles();
             }
             j++;
             if(entityMap[i][3] != -1) {
-                specialTilesTabCoordonate[j][0] = entityMap[i][4];
-                specialTilesTabCoordonate[j][1] = entityMap[i][5];
-                if (entityMap[i][3] == 0) {
+                specialTilesTabCoordonate[j][0] = specialTilesMap[i][4];
+                specialTilesTabCoordonate[j][1] = specialTilesMap[i][5];
+                if (specialTilesMap[i][3] == 0) {
                     specialTilesTab[j] = new PortalTiles();
                 }
+
                 j++;
             }
         }
@@ -266,7 +267,7 @@ public class GameManager {
 
 
             entityTab[0].setSpriteCounter(entityTab[0].getSpriteCounter() + 1);
-            if(entityTab[0].getSpriteCounter() > 12) {
+            if(entityTab[0].getSpriteCounter() > 8) {
                 if(entityTab[0].getSpriteNum() != 4) {
                     entityTab[0].setSpriteNum(entityTab[0].getSpriteNum() + 1);
                 }
