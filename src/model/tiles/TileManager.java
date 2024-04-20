@@ -13,7 +13,7 @@ public class TileManager {
 
     public TileManager() {
 
-        tile = new Tile[13];
+        tile = new Tile[14];
 
         getTileimage();
     }
@@ -71,6 +71,11 @@ public class TileManager {
             tile[12] = new Tile();
             tile[12].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall_inside_01.png"));
             tile[12].collision = true;
+
+            // A partir d'ici : Tiles spécial, si on ajoute une tile normal, augmenter l'index de toute les tiles spéciales
+            // Et modifier 8 lignes dans la fonction checkEntitySpecialTile de CollisionChecker.
+            tile[13] = new Tile();
+            tile[13].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_01.png"));
         }catch(IOException e) {
             e.printStackTrace();
         }

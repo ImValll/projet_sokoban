@@ -91,6 +91,8 @@ public class GameManager {
                 if (specialTilesMap[i][3] == 0) {
                     specialTilesTab[j] = new PortalTiles();
                 }
+                specialTilesTab[j - 1].setTwinTile(specialTilesTab[j]);
+                specialTilesTab[j].setTwinTile(specialTilesTab[j - 1]);
 
                 j++;
             }
@@ -117,7 +119,7 @@ public class GameManager {
 
             //CHECK TILE COLLISION
             boolean collisionOn;
-            collisionOn = cChecker.checkTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum);
+            collisionOn = cChecker.checkEntityTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum);
 
             if(!collisionOn) {
 
@@ -158,7 +160,14 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            entityTabSettings[0][1] -= entityTabSettings[0][2];
+                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
+                            if (indexSpecialTiles == -1) {
+                                entityTabSettings[0][1] -= entityTabSettings[0][2];
+                            }
+                            else {
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
+                                tileSpecial.actionTiles();
+                            }
                         }
                         break;
                     case "down":
@@ -193,7 +202,14 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            entityTabSettings[0][1] += entityTabSettings[0][2];
+                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
+                            if (indexSpecialTiles == -1) {
+                                entityTabSettings[0][1] += entityTabSettings[0][2];
+                            }
+                            else {
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
+                                tileSpecial.actionTiles();
+                            }
                         }
                         break;
                     case "left":
@@ -226,7 +242,14 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            entityTabSettings[0][0] -= entityTabSettings[0][2];
+                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
+                            if (indexSpecialTiles == -1) {
+                                entityTabSettings[0][0] -= entityTabSettings[0][2];
+                            }
+                            else {
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
+                                tileSpecial.actionTiles();
+                            }
                         }
                         break;
                     case "right":
@@ -259,7 +282,14 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            entityTabSettings[0][0]  += entityTabSettings[0][2];
+                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
+                            if (indexSpecialTiles == -1) {
+                                entityTabSettings[0][0]  += entityTabSettings[0][2];
+                            }
+                            else {
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
+                                tileSpecial.actionTiles();
+                            }
                         }
                         break;
                 }
