@@ -11,6 +11,7 @@ import view.GamePanel;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 
 public class GameManager {
 
@@ -23,10 +24,10 @@ public class GameManager {
 	private FileReader fReader = new FileReader();
 
 	private int mapTileNum[][];             // Liste des cases lu dans le fichier txt du niveau
-	private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
     private int nbrBlock;
     private int nbrFinish;
 
+    private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
     private int entityTabSettings[][];      // Liste des coordonnées et des vitesse des entités en jeu
     private Entity entityTab[];             // Listes des entitéss en jeu
     private int nbrEntity;                  // Nombre d'entité en jeu dans le niveau
@@ -53,7 +54,7 @@ public class GameManager {
         if(numLevel == 0) {
             entityMap = fReader.getSettingsEntity("/maps/level01Entity.txt", tileSize, this);
             mapTileNum = tileM.loadMap("/maps/level01.txt", col, row);
-            specialTilesMap = fReader.getSpecialTiles("/maps/level01Entity.txt", this);
+            specialTilesMap = fReader.getSpecialTiles("/maps/level01SpecialTiles.txt", this);
         }
         entityTabSettings = new int[nbrEntity][3];
         entityTab = new Entity[nbrEntity];
@@ -78,18 +79,20 @@ public class GameManager {
         }
 
         int j = 0;
-        for (int i = 0; i < nbrSpecialTiles; i++) {
+        for (int i = 0; i < specialTilesMap.length; i++) {
             specialTilesTabCoordonate[j][0] = specialTilesMap[i][1];
             specialTilesTabCoordonate[j][1] = specialTilesMap[i][2];
             if (specialTilesMap[i][0] == 0) {
-                specialTilesTab[j] = new PortalTiles();
+                mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 13;
+                specialTilesTab[j] = new PortalTiles(j);
             }
             j++;
             if(entityMap[i][3] != -1) {
                 specialTilesTabCoordonate[j][0] = specialTilesMap[i][4];
                 specialTilesTabCoordonate[j][1] = specialTilesMap[i][5];
                 if (specialTilesMap[i][3] == 0) {
-                    specialTilesTab[j] = new PortalTiles();
+                    mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 13;
+                    specialTilesTab[j] = new PortalTiles(j);
                 }
                 specialTilesTab[j - 1].setTwinTile(specialTilesTab[j]);
                 specialTilesTab[j].setTwinTile(specialTilesTab[j - 1]);
@@ -160,13 +163,23 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
-                            if (indexSpecialTiles == -1) {
+                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "up");
+                            if (coordonatesSpecialTiles[0] == -1) {
                                 entityTabSettings[0][1] -= entityTabSettings[0][2];
                             }
                             else {
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
-                                tileSpecial.actionTiles();
+                                int k = 0;
+                                boolean find = false;
+                                int indexSpecialTile = 0;
+                                while (find == false) {
+                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                                        find = true;
+                                        indexSpecialTile = k;
+                                    }
+                                    k++;
+                                }
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                                tileSpecial.actionTile(this, 0, "up");
                             }
                         }
                         break;
@@ -202,13 +215,23 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
-                            if (indexSpecialTiles == -1) {
+                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "down");
+                            if (coordonatesSpecialTiles[0] == -1) {
                                 entityTabSettings[0][1] += entityTabSettings[0][2];
                             }
                             else {
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
-                                tileSpecial.actionTiles();
+                                int k = 0;
+                                boolean find = false;
+                                int indexSpecialTile = 0;
+                                while (find == false) {
+                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                                        find = true;
+                                        indexSpecialTile = k;
+                                    }
+                                    k++;
+                                }
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                                tileSpecial.actionTile(this, 0, "down");
                             }
                         }
                         break;
@@ -242,13 +265,23 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
-                            if (indexSpecialTiles == -1) {
+                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "left");
+                            if (coordonatesSpecialTiles[0] == -1) {
                                 entityTabSettings[0][0] -= entityTabSettings[0][2];
                             }
                             else {
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
-                                tileSpecial.actionTiles();
+                                int k = 0;
+                                boolean find = false;
+                                int indexSpecialTile = 0;
+                                while (find == false) {
+                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                                        find = true;
+                                        indexSpecialTile = k;
+                                    }
+                                    k++;
+                                }
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                                tileSpecial.actionTile(this, 0, "left");
                             }
                         }
                         break;
@@ -282,13 +315,23 @@ public class GameManager {
                             i++;
                         }
                         if (!collisionOn) {
-                            int indexSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum);
-                            if (indexSpecialTiles == -1) {
+                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "right");
+                            if (coordonatesSpecialTiles[0] == -1) {
                                 entityTabSettings[0][0]  += entityTabSettings[0][2];
                             }
                             else {
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTiles];
-                                tileSpecial.actionTiles();
+                                int k = 0;
+                                boolean find = false;
+                                int indexSpecialTile = 0;
+                                while (find == false) {
+                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                                        find = true;
+                                        indexSpecialTile = k;
+                                    }
+                                    k++;
+                                }
+                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                                tileSpecial.actionTile(this, 0, "right");
                             }
                         }
                         break;
@@ -315,6 +358,7 @@ public class GameManager {
     public void updateBlock(String direction, int i) {
         int oldTileBlock;
         int tileBlock;
+        int[] coordonatesSpecialTiles;
         switch (direction) {
             case "up":
                 oldTileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
@@ -322,7 +366,25 @@ public class GameManager {
                     nbrFinish--;
                 }
 
-                entityTabSettings[i][1] -= entityTabSettings[i][2];
+                coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[i], entityTabSettings[i], tileSize, mapTileNum, "up");
+                if (coordonatesSpecialTiles[0] == -1) {
+                    entityTabSettings[i][1] -= entityTabSettings[i][2];
+                }
+                else {
+                    int k = 0;
+                    boolean find = false;
+                    int indexSpecialTile = 0;
+                    while (find == false) {
+                        if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                            find = true;
+                            indexSpecialTile = k;
+                        }
+                        k++;
+                    }
+                    SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                    tileSpecial.actionTile(this, i, "up");
+                }
+
 
                 tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
                 if (tileBlock == 9) {
@@ -341,8 +403,25 @@ public class GameManager {
                 if (oldTileBlock == 9) {
                     nbrFinish--;
                 }
+                coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[i], entityTabSettings[i], tileSize, mapTileNum, "down");
+                if (coordonatesSpecialTiles[0] == -1) {
+                    entityTabSettings[i][1] += entityTabSettings[i][2];
+                }
+                else {
+                    int k = 0;
+                    boolean find = false;
+                    int indexSpecialTile = 0;
+                    while (find == false) {
+                        if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                            find = true;
+                            indexSpecialTile = k;
+                        }
+                        k++;
+                    }
+                    SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                    tileSpecial.actionTile(this, i, "down");
+                }
 
-                entityTabSettings[i][1] += entityTabSettings[i][2];
 
                 tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
                 if (tileBlock == 9) {
@@ -362,7 +441,25 @@ public class GameManager {
                     nbrFinish--;
                 }
 
-                entityTabSettings[i][0] -= entityTabSettings[i][2];
+                coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[i], entityTabSettings[i], tileSize, mapTileNum, "left");
+                if (coordonatesSpecialTiles[0] == -1) {
+                    entityTabSettings[i][0] -= entityTabSettings[i][2];
+                }
+                else {
+                    int k = 0;
+                    boolean find = false;
+                    int indexSpecialTile = 0;
+                    while (find == false) {
+                        if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                            find = true;
+                            indexSpecialTile = k;
+                        }
+                        k++;
+                    }
+                    SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                    tileSpecial.actionTile(this, i, "left");
+                }
+
 
                 tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
                 if (tileBlock == 9) {
@@ -382,7 +479,25 @@ public class GameManager {
                     nbrFinish--;
                 }
 
-                entityTabSettings[i][0] += entityTabSettings[i][2];
+                coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[i], entityTabSettings[i], tileSize, mapTileNum, "right");
+                if (coordonatesSpecialTiles[0] == -1) {
+                    entityTabSettings[i][0] += entityTabSettings[i][2];
+                }
+                else {
+                    int k = 0;
+                    boolean find = false;
+                    int indexSpecialTile = 0;
+                    while (find == false) {
+                        if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+                            find = true;
+                            indexSpecialTile = k;
+                        }
+                        k++;
+                    }
+                    SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+                    tileSpecial.actionTile(this, i, "right");
+                }
+
 
                 tileBlock = mapTileNum[entityTabSettings[i][0]/tileSize][entityTabSettings[i][1]/tileSize];
                 if (tileBlock == 9) {
@@ -447,5 +562,18 @@ public class GameManager {
 
     public void setNbrSpecialTiles(int nbrSpecialTiles) {
         this.nbrSpecialTiles = nbrSpecialTiles;
+    }
+
+    public int getTileSize() {
+        return tileSize;
+    }
+
+    public void setCoordonateEntity(int i, int coordonates[]) {
+        int[] newCoordinates = new int[]{coordonates[0], coordonates[1], entityTabSettings[i][2]};
+        entityTabSettings[i] = newCoordinates;
+    }
+
+    public int[] getCoordonateSpecialTiles(int i) {
+        return specialTilesTabCoordonate[i];
     }
 }

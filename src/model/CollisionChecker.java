@@ -5,6 +5,8 @@ import model.entity.Player;
 import model.tiles.TileManager;
 import model.entity.Entity;
 
+import java.util.Arrays;
+
 public class CollisionChecker {
 
     /**
@@ -67,7 +69,7 @@ public class CollisionChecker {
         return collison;
     }
 
-    public int checkEntitySpecialTile(Entity entity, int entityCoordinate[], int tileSize, int mapTileNum[][]) {
+    public int[] checkEntitySpecialTile(Entity entity, int entityCoordinate[], int tileSize, int mapTileNum[][], String direction) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + entity.getSolidArea().x + entity.getSolidArea().width;
@@ -81,18 +83,20 @@ public class CollisionChecker {
 
         int tileNum1, tileNum2;
 
-        int indexTile = -1;
+        int coordonatesTile[] = new int[]{-1, -1};
 
-        switch(entity.getDirection()) {
+        switch(direction) {
             case "up":
                 entityTopRow = (entityTopWorldY - entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityTopRow];
                 if(tileNum1 >= 13) {
-                    indexTile = tileNum1;
+                    coordonatesTile[0] = entityLeftCol;
+                    coordonatesTile[1] = entityTopRow;
                 }
                 else if(tileNum2 >= 13) {
-                    indexTile = tileNum2;
+                    coordonatesTile[0] = entityRightCol;
+                    coordonatesTile[1] = entityTopRow;
                 }
                 break;
             case "down":
@@ -100,10 +104,12 @@ public class CollisionChecker {
                 tileNum1 = mapTileNum[entityLeftCol][entityBottomRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
                 if(tileNum1 >= 13) {
-                    indexTile = tileNum1;
+                    coordonatesTile[0] = entityLeftCol;
+                    coordonatesTile[1] = entityBottomRow;
                 }
                 else if(tileNum2 >= 13) {
-                    indexTile = tileNum2;
+                    coordonatesTile[0] = entityRightCol;
+                    coordonatesTile[1] = entityBottomRow;
                 }
                 break;
             case "left":
@@ -111,10 +117,12 @@ public class CollisionChecker {
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityLeftCol][entityBottomRow];
                 if(tileNum1 >= 13) {
-                    indexTile = tileNum1;
+                    coordonatesTile[0] = entityLeftCol;
+                    coordonatesTile[1] = entityTopRow;
                 }
                 else if(tileNum2 >= 13) {
-                    indexTile = tileNum2;
+                    coordonatesTile[0] = entityLeftCol;
+                    coordonatesTile[1] = entityBottomRow;
                 }
                 break;
             case "right":
@@ -122,15 +130,17 @@ public class CollisionChecker {
                 tileNum1 = mapTileNum[entityRightCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
                 if(tileNum1 >= 13) {
-                    indexTile = tileNum1;
+                    coordonatesTile[0] = entityRightCol;
+                    coordonatesTile[1] = entityTopRow;
                 }
                 else if(tileNum2 >= 13) {
-                    indexTile = tileNum2;
+                    coordonatesTile[0] = entityRightCol;
+                    coordonatesTile[1] = entityBottomRow;
                 }
                 break;
         }
 
-        return indexTile;
+        return coordonatesTile;
     }
 
     public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int entity1Coordinate[], int entity2Coordinate[], int tileSize) {

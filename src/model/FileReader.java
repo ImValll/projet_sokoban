@@ -3,6 +3,7 @@ package model;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 
 public class FileReader {
 	public FileReader() {
@@ -48,6 +49,7 @@ public class FileReader {
 			gM.setNbrEntity(entityMap.length);
 			return entityMap;
 		}catch(Exception e) {
+			System.out.println("Erreur de lecture du fichier d'entité");
 			int entityMap[][] = new int[0][0];
 			return entityMap;
 		}
@@ -67,7 +69,7 @@ public class FileReader {
 			}
 			br.reset();
 
-			int specialTilesMap[][] = new int[nbrLine][4];
+			int specialTilesMap[][] = new int[nbrLine][6];
 			int nbrTiles = 0;
 
 			for(int i = 0; i < nbrLine; i++) {
@@ -95,8 +97,9 @@ public class FileReader {
 			gM.setNbrSpecialTiles(nbrTiles);
 			return specialTilesMap;
 		}catch(Exception e) {
-			int entityMap[][] = new int[0][0];
-			return entityMap;
+			System.out.println("Erreur de lecture du fichier de special tiles");
+			int specialTilesMap[][] = new int[0][0];
+			return specialTilesMap;
 		}
 	}
 }
