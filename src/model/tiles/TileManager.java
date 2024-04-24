@@ -57,7 +57,7 @@ public class TileManager {
             tile[8].collision = true;
 
             tile[9] = new Tile();
-            tile[9].image = ImageIO.read(getClass().getResourceAsStream("/tiles/corner_04.png"));
+            tile[9].image = ImageIO.read(getClass().getResourceAsStream("/tiles/pressure_plate_01.png"));
             tile[9].finish = true;
 
             tile[10] = new Tile();

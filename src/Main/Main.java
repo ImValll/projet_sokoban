@@ -1,6 +1,8 @@
 package Main;
 
-import controller.resetButtonListener;
+import controller.MenuButtonListener;
+import controller.ResetButtonListener;
+import controller.RestartButtonListener;
 import view.GamePanel;
 
 import javax.swing.*;
@@ -17,12 +19,22 @@ public class Main {
         window.add(gamepanel, BorderLayout.CENTER);
 
         // Crée un bouton pour recommencer le niveau
-        JButton restartButton = new JButton("Recommencer le niveau");
-        restartButton.addActionListener(new resetButtonListener(gamepanel));
+        JButton resetButton = new JButton("Recommencer le niveau");
+        resetButton.addActionListener(new ResetButtonListener(gamepanel));
+
+        // Crée un bouton pour retourner au niveau 1
+        JButton restartButton = new JButton("Retourner au niveau 1");
+        restartButton.addActionListener(new RestartButtonListener(gamepanel));
+
+        // Crée un bouton pour retourner au menu
+        JButton menuButton = new JButton("Menu");
+        menuButton.addActionListener(new MenuButtonListener());
 
         // Crée un JPanel pour contenir le bouton de redémarrage
         JPanel buttonPanel = new JPanel();
+        buttonPanel.add(resetButton);
         buttonPanel.add(restartButton);
+        buttonPanel.add(menuButton);
 
         // Ajoute le JPanel contenant le bouton en dessous du GamePanel dans le JFrame
         window.add(buttonPanel, BorderLayout.SOUTH);
