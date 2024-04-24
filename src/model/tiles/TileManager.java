@@ -81,42 +81,7 @@ public class TileManager {
         }
     }
 
-    public int[][] loadMap(String filePath, int maxScreenCol, int maxScreenRow) {
-        int mapTileNum[][] = new int[maxScreenCol][maxScreenRow];
-        try {
-            InputStream is = getClass().getResourceAsStream(filePath);
-            BufferedReader br = new BufferedReader(new InputStreamReader(is));
 
-            int col = 0;
-            int row = 0;
-            while(col < maxScreenCol && row < maxScreenRow) {
-                String line = br.readLine();
-
-                while(col < maxScreenCol) {
-                    String numbers[] = line.split(" ");
-
-                    int num = Integer.parseInt(numbers[col]);
-
-                    mapTileNum[col][row] = num;
-                    col++;
-                }
-                if(col == maxScreenCol) {
-                    col = 0;
-                    row++;
-                }
-            }
-            br.close();
-
-            return mapTileNum;
-        }catch(Exception e) {
-            for(int i = 0; i < maxScreenCol; i++) {
-                for(int j = 0; j < maxScreenRow; j++) {
-                    mapTileNum[i][j] = 0;
-                }
-            }
-            return mapTileNum;
-        }
-    }
 
     public BufferedImage getTileIndex(int index) {
         return tile[index].getImage();

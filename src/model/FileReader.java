@@ -28,7 +28,7 @@ public class FileReader {
 			}
 			br.reset();
 
-			int entityMap[][] = new int[nbrLine][4];
+			int[][] entityMap = new int[nbrLine][4];
 
 			for(int i = 0; i < nbrLine; i++) {
 				line = br.readLine();
@@ -50,8 +50,7 @@ public class FileReader {
 			return entityMap;
 		}catch(Exception e) {
 			System.out.println("Erreur de lecture du fichier d'entité");
-			int entityMap[][] = new int[0][0];
-			return entityMap;
+			return new int[0][0];
 		}
 	}
 
@@ -100,6 +99,43 @@ public class FileReader {
 			System.out.println("Erreur de lecture du fichier de special tiles");
 			int specialTilesMap[][] = new int[0][0];
 			return specialTilesMap;
+		}
+	}
+
+	public int[][] loadMap(String filePath, int maxScreenCol, int maxScreenRow) {
+		int mapTileNum[][] = new int[maxScreenCol][maxScreenRow];
+		try {
+			InputStream is = getClass().getResourceAsStream(filePath);
+			BufferedReader br = new BufferedReader(new InputStreamReader(is));
+
+			int col = 0;
+			int row = 0;
+			while(col < maxScreenCol && row < maxScreenRow) {
+				String line = br.readLine();
+
+				while(col < maxScreenCol) {
+					String numbers[] = line.split(" ");
+
+					int num = Integer.parseInt(numbers[col]);
+
+					mapTileNum[col][row] = num;
+					col++;
+				}
+				if(col == maxScreenCol) {
+					col = 0;
+					row++;
+				}
+			}
+			br.close();
+
+			return mapTileNum;
+		}catch(Exception e) {
+			for(int i = 0; i < maxScreenCol; i++) {
+				for(int j = 0; j < maxScreenRow; j++) {
+					mapTileNum[i][j] = 0;
+				}
+			}
+			return mapTileNum;
 		}
 	}
 }

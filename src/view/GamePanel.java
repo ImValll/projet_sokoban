@@ -16,6 +16,7 @@ import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 
 public class GamePanel extends JPanel {
 
@@ -34,7 +35,7 @@ public class GamePanel extends JPanel {
 
     private GameManager gameM = new GameManager(tileSize, maxScreenRow, maxScreenCol);
     private KeyHandler keyH = new KeyHandler(gameM);
-    private Thread gameThread;
+    //private Thread gameThread;
     /**
      * Constructeur de la classe GamePanel
      */
@@ -158,7 +159,7 @@ public class GamePanel extends JPanel {
      * @param g2 Paramètre graphique
      */
     public void drawBlock(Graphics2D g2) {
-        Entity blockTab[] = gameM.getBlock();
+        Entity[] blockTab = gameM.getBlock();
 
         for(int i = 0; i < blockTab.length; i++) {
             BufferedImage image = blockTab[i].getImage();
@@ -166,5 +167,7 @@ public class GamePanel extends JPanel {
         }
     }
 
-
+    public GameManager getGameM() {
+        return gameM;
+    }
 }

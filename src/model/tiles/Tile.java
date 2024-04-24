@@ -16,4 +16,8 @@ public class Tile {
     public BufferedImage getImage() {
         return image;
     }
+
+    public boolean isExit() {
+        return exit;
+    }
 }

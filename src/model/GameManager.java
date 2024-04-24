@@ -51,10 +51,16 @@ public class GameManager {
      * Initialise les paramètres du niveau (place les tiles et les entités du niveau
      */
     public void setSettings() {
+        nbrBlock = 0;
         if(numLevel == 0) {
             entityMap = fReader.getSettingsEntity("/maps/level01Entity.txt", tileSize, this);
-            mapTileNum = tileM.loadMap("/maps/level01.txt", col, row);
+            mapTileNum = fReader.loadMap("/maps/level01.txt", col, row);
             specialTilesMap = fReader.getSpecialTiles("/maps/level01SpecialTiles.txt", this);
+        }
+        else {
+            entityMap = fReader.getSettingsEntity("/maps/endLevelEntity.txt", tileSize, this);
+            mapTileNum = fReader.loadMap("/maps/endLevel.txt", col, row);
+            specialTilesMap = fReader.getSpecialTiles("/maps/endLevelSpecialTiles.txt", this);
         }
         entityTabSettings = new int[nbrEntity][3];
         entityTab = new Entity[nbrEntity];
@@ -102,6 +108,11 @@ public class GameManager {
         }
 
         nbrFinish = 0;
+    }
+
+    public void nextLevel() {
+        numLevel++;
+        setSettings();
     }
 
     /**
@@ -317,7 +328,12 @@ public class GameManager {
                         if (!collisionOn) {
                             int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "right");
                             if (coordonatesSpecialTiles[0] == -1) {
-                                entityTabSettings[0][0]  += entityTabSettings[0][2];
+                                if (cChecker.checkEntityFinishTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum)) {
+                                    nextLevel();
+                                }
+                                else {
+                                    entityTabSettings[0][0]  += entityTabSettings[0][2];
+                                }
                             }
                             else {
                                 int k = 0;
@@ -575,5 +591,9 @@ public class GameManager {
 
     public int[] getCoordonateSpecialTiles(int i) {
         return specialTilesTabCoordonate[i];
+    }
+
+    public void setNumLevel(int numLevel) {
+        this.numLevel = numLevel;
     }
 }

@@ -69,6 +69,32 @@ public class CollisionChecker {
         return collison;
     }
 
+    public boolean checkEntityFinishTile(Entity entity, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][]) {
+
+        int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
+        int entityRightWorldX = entityCoordinate[0] + entity.getSolidArea().x + entity.getSolidArea().width;
+        int entityTopWorldY = entityCoordinate[1] + entity.getSolidArea().y;
+        int entityBottomWorldY = entityCoordinate[1] + entity.getSolidArea().y + entity.getSolidArea().height;
+
+        int entityLeftCol = entityLeftWorldX/tileSize;
+        int entityRightCol = entityRightWorldX/tileSize;
+        int entityTopRow = entityTopWorldY/tileSize;
+        int entityBottomRow = entityBottomWorldY/tileSize;
+
+        int tileNum1, tileNum2;
+
+        boolean exit = false;
+
+        entityRightCol = (entityRightWorldX + entityCoordinate[2])/tileSize;
+        tileNum1 = mapTileNum[entityRightCol][entityTopRow];
+        tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
+        if(tileM.tile[tileNum1].isExit() == true || tileM.tile[tileNum2].isExit() == true) {
+            exit = true;
+        }
+
+        return exit;
+    }
+
     public int[] checkEntitySpecialTile(Entity entity, int entityCoordinate[], int tileSize, int mapTileNum[][], String direction) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
