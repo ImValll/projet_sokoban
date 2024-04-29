@@ -17,6 +17,8 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.Arrays;
+import java.util.Observable;
+import java.util.Observer;
 
 public class GamePanel extends JPanel {
 
@@ -33,13 +35,21 @@ public class GamePanel extends JPanel {
     //FPS
     private int FPS = 60;
 
-    private GameManager gameM = new GameManager(tileSize, maxScreenRow, maxScreenCol);
-    private KeyHandler keyH = new KeyHandler(gameM);
+    private GameManager gameM;
+    private KeyHandler keyH;
     //private Thread gameThread;
     /**
      * Constructeur de la classe GamePanel
      */
-    public GamePanel() {
+    public GamePanel(GameManager gameM) {
+        this.gameM = gameM;
+        this.gameM.setTileSize(tileSize);
+        this.gameM.setCol(maxScreenCol);
+        this.gameM.setRow(maxScreenRow);
+        this.gameM.setSettings();
+
+        keyH = new KeyHandler(gameM);
+
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
         this.setDoubleBuffered(true);
@@ -48,19 +58,19 @@ public class GamePanel extends JPanel {
     }
 
 
-    /**
-     * Démarre le thread qui va servir au rafraichissement de l'affichage
-     */
-    public void startGameTimer() {
-        Timer timer = new Timer(16, new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                repaint();
-            }
-        });
-        timer.start();
-    }
+//    /**
+//     * Démarre le thread qui va servir au rafraichissement de l'affichage
+//     */
+//    public void startGameTimer() {
+//        Timer timer = new Timer(16, new ActionListener() {
+//
+//            @Override
+//            public void actionPerformed(ActionEvent e) {
+//                repaint();
+//            }
+//        });
+//        timer.start();
+//    }
 
 
     /**

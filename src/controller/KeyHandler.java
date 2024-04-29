@@ -30,16 +30,16 @@ public class KeyHandler implements KeyListener {
         int code = e.getKeyCode();
 
         if(code == KeyEvent.VK_Z || code == KeyEvent.VK_UP) {
-            gM.update("up");
+            gM.refresh("up");
         }
         if(code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) {
-            gM.update("down");
+            gM.refresh("down");
         }
         if(code == KeyEvent.VK_Q || code == KeyEvent.VK_LEFT) {
-            gM.update("left");
+            gM.refresh("left");
         }
         if(code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) {
-            gM.update("right");
+            gM.refresh("right");
         }
     }
 

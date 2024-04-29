@@ -12,8 +12,9 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.Arrays;
+import java.util.Observable;
 
-public class GameManager {
+public class GameManager extends Observable {
 
     private int tileSize;                   //Définit la taille d'une case
     private int row;                        //Définit le nombre de lignes
@@ -41,16 +42,9 @@ public class GameManager {
 
     /**
      * Constructeur de la classe GameManager, définit le numéro de niveau à 0 et lance la fonction setSettings
-     * @param tileSize  La taille des cases du jeu
-     * @param row       Le nombre de lignes du jeu
-     * @param col       Le nombre de colonnes du jeu
      */
-    public GameManager(int tileSize, int row, int col) {
-        this.tileSize = tileSize;
-        this.row = row;
-        this.col = col;
+    public GameManager() {
         this.numLevel = 0;
-        setSettings();
     }
 
     /**
@@ -116,6 +110,9 @@ public class GameManager {
         }
 
         nbrFinish = 0;
+
+        setChanged();
+        notifyObservers();
     }
 
     /**
@@ -124,6 +121,12 @@ public class GameManager {
     public void nextLevel() {
         numLevel++;
         setSettings();
+    }
+
+    public void refresh(String direction) {
+        update(direction);
+        setChanged();
+        notifyObservers();
     }
 
     /**
@@ -684,5 +687,17 @@ public class GameManager {
      */
     public void setNumLevel(int numLevel) {
         this.numLevel = numLevel;
+    }
+
+    public void setTileSize(int tileSize) {
+        this.tileSize = tileSize;
+    }
+
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public void setCol(int col) {
+        this.col = col;
     }
 }
