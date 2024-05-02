@@ -9,6 +9,10 @@ public class KeyHandler implements KeyListener {
     GameManager gM;
     private boolean upPressed, downPressed, leftPressed, rightPressed; // Booléen qui gère si les cases pour les mouvements sont appuyées
 
+    /**
+     * Constructeur de KeyHandler
+     * @param gM Le jeu pouvoir l'appeler lorsqu'une touche est cliquée
+     */
     public KeyHandler(GameManager gM) {
         this.gM = gM;
     }

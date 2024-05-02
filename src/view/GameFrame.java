@@ -14,6 +14,10 @@ public class GameFrame extends JFrame implements Observer {
 
 	GamePanel gamepanel;
 
+	/**
+	 * Constructeur de GameFrame
+	 * @param gM le GameManager
+	 */
 	public GameFrame(GameManager gM) {
 
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
@@ -51,6 +55,12 @@ public class GameFrame extends JFrame implements Observer {
 
 	}
 
+	/**
+	 * Ce qu'il se passe quand l'observer est notifié
+	 * @param o     the observable object.
+	 * @param arg   an argument passed to the {@code notifyObservers}
+	 *                 method.
+	 */
 	@Override
 	public void update(Observable o, Object arg) {
 		gamepanel.repaint();

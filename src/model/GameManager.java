@@ -123,6 +123,10 @@ public class GameManager extends Observable {
         setSettings();
     }
 
+    /**
+     * Ce qu'il se passe quand une des touches de déplacement est appuyée
+     * @param direction La direction de la touche appuyée
+     */
     public void refresh(String direction) {
         update(direction);
         setChanged();
@@ -131,6 +135,7 @@ public class GameManager extends Observable {
 
     /**
      * Fonction qui update les coordonnées des entités
+     * @param direction La direction où le joueur doit bouger
      */
     public void update(String direction) {
         updatePlayer(direction);
@@ -138,6 +143,7 @@ public class GameManager extends Observable {
 
     /**
      * Met à jour les coordonnées du joueur s'il peut se déplacer
+     * @param direction La direction où le joueur doit se déplacer
      */
     public void updatePlayer(String direction) {
 
@@ -406,7 +412,7 @@ public class GameManager extends Observable {
     /**
      * Met à jour les coordonées du block
      * @param direction String contenant la direction où il doit se déplacer
-     * @param i         L'indice du block dans le tableau contenant les entités
+     * @param i L'indice du block dans le tableau contenant les entités
      */
     public void updateBlock(String direction, int i) {
         int oldTileBlock;
@@ -689,14 +695,26 @@ public class GameManager extends Observable {
         this.numLevel = numLevel;
     }
 
+    /**
+     * Setter de tileSize
+     * @param tileSize La nouvelle valeur de la taille des tiles du jeu
+     */
     public void setTileSize(int tileSize) {
         this.tileSize = tileSize;
     }
 
+    /**
+     * Setter de row
+     * @param row La nouvelle valeur du nombre de lignes en jeu
+     */
     public void setRow(int row) {
         this.row = row;
     }
 
+    /**
+     * Setter de col
+     * @param col La nouvelle valeur du nombre de colonnes en jeu
+     */
     public void setCol(int col) {
         this.col = col;
     }

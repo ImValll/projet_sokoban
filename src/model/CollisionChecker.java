@@ -15,6 +15,15 @@ public class CollisionChecker {
     public CollisionChecker() {
     }
 
+    /**
+     * Vérifie si une entité fonce dans un mur
+     * @param entity L'entité en question
+     * @param entityCoordinate Les coordonées de l'entité
+     * @param tileSize La tailles des tiles en jeu
+     * @param tileM Le TileManager
+     * @param mapTileNum Le tableau des tiles en jeu
+     * @return Renvoie si une colision se produit ou non si l'entité avance
+     */
     public boolean checkEntityTile(Entity entity, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][]) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
@@ -69,6 +78,16 @@ public class CollisionChecker {
         return collison;
     }
 
+    /**
+     * Vérifie si l'entité passe dans la porte de sortie de niveau ouverte (la direction en forcément droite car l'entité
+     * ne peux entrer dans la porte que par la droite
+     * @param entity L'entité en question
+     * @param entityCoordinate Les coordonées de l'entité
+     * @param tileSize La tailles des tiles en jeu
+     * @param tileM Le TileManager
+     * @param mapTileNum Le tableau des tiles en jeu
+     * @return Renvoie si l'entité est dans la porte de sortie ouverte ou non
+     */
     public boolean checkEntityFinishTile(Entity entity, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][]) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
@@ -95,6 +114,15 @@ public class CollisionChecker {
         return exit;
     }
 
+    /**
+     * Vérifie si l'entité entre dans une case spéciale en avançant
+     * @param entity L'entité en question
+     * @param entityCoordinate Les coordonées de l'entité
+     * @param tileSize La tailles des cases en jeu
+     * @param mapTileNum Le tableau des tiles en jeu
+     * @param direction La direction de l'entité
+     * @return Renvoie si l'entité entre en collision avec une case spéciale ou non
+     */
     public int[] checkEntitySpecialTile(Entity entity, int entityCoordinate[], int tileSize, int mapTileNum[][], String direction) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
@@ -169,6 +197,16 @@ public class CollisionChecker {
         return coordonatesTile;
     }
 
+    /**
+     * Vérifie si deux entités entrent en collision
+     * @param entity1 La première entité (celle qui bouge)
+     * @param entity2 La deuxième entité (la "statique"
+     * @param direction La direction de la première entité
+     * @param entity1Coordinate Les coordonées de la première entité
+     * @param entity2Coordinate Les coordonées de la deuxième entité
+     * @param tileSize La tailles des cases en jeu
+     * @return Renvoie s'il y a ou non collision entre les deux entités
+     */
     public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int entity1Coordinate[], int entity2Coordinate[], int tileSize) {
 
         boolean collision = false;
@@ -259,6 +297,16 @@ public class CollisionChecker {
         return collision;
     }
 
+    /**
+     * Vérifie si le block entre en collision avec un mur s'il bouge
+     * @param block Le block en question
+     * @param entityCoordinate Les coordonées du block
+     * @param tileSize La taille des cases en jeu
+     * @param tileM Le TileManager
+     * @param mapTileNum Le tableau des tiles en jeu
+     * @param direction La direction du block
+     * @return Renvoie si le block entre en collision avec un mur s'il est poussé
+     */
     public boolean checkBlock(Entity block, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][], String direction) {
         int entityLeftWorldX = entityCoordinate[0] + block.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + block.getSolidArea().x + block.getSolidArea().width;

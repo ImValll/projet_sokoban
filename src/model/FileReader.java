@@ -6,13 +6,18 @@ import java.io.InputStreamReader;
 import java.util.Arrays;
 
 public class FileReader {
+
+	/**
+	 * Constructeur de FileReader
+	 */
 	public FileReader() {
 	}
 
 	/**
-	 * Récupère le design de la map du niveau dans le txt correspondant
+	 * Récupère les informations (le type, les coordonées et la vitesse) des entités du niveau dans le txt correspondant
 	 * @param filePath Chemin du txt du niveau choisis
-	 * @return Renvoie la map du niveau dans un tableau à double entrée (si une erreur se produit, renvoie un tableau de taille [0][0]
+	 * @return Renvoie la liste des éntités avec leur type, leurs coordonées et leur vitesse dans un tableau à double entrée
+	 * (si une erreur se produit, renvoie un tableau de taille [0][0])
 	 */
 	public int[][] getSettingsEntity(String filePath, int tileSize, GameManager gM) {
 		try {
@@ -54,6 +59,13 @@ public class FileReader {
 		}
 	}
 
+	/**
+	 * Récupère les informations (le type et les coordonées) des tiles spéciales du niveau dans le txt correspondant
+	 * @param filePath Chemin du txt du niveau choisis
+	 * @param gM Le GameManager
+	 * @return Renvoie la liste des tiles spéciales avec leur type et leurs coordonées dans un tableau à double entrée
+	 * (si une erreur se produit, renvoie un tableau de taille [0][0])
+	 */
 	public int[][] getSpecialTiles(String filePath, GameManager gM) {
 		try {
 			InputStream is = getClass().getResourceAsStream(filePath);
@@ -102,6 +114,14 @@ public class FileReader {
 		}
 	}
 
+	/**
+	 * Récupère le design de la map du niveau dans le txt correspondant
+	 * @param filePath Chemin du txt du niveau choisis
+	 * @param maxScreenCol Le nombre de colonnes
+	 * @param maxScreenRow Le nombre de lignes
+	 * @return Renvoie la map du niveau dans un tableau à double entrée
+	 * (si une erreur se produit, renvoie un tableau de taille [0][0])
+	 */
 	public int[][] loadMap(String filePath, int maxScreenCol, int maxScreenRow) {
 		int mapTileNum[][] = new int[maxScreenCol][maxScreenRow];
 		try {

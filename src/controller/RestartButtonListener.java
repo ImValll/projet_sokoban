@@ -9,10 +9,18 @@ public class RestartButtonListener implements ActionListener {
 
 	GamePanel gP;
 
+	/**
+	 * Constructeur de RestartButtonListener
+	 * @param gP Le panel du jeu pour restart et rappeler le focus
+	 */
 	public RestartButtonListener(GamePanel gP) {
 		this.gP = gP;
 	}
 
+	/**
+	 * Ce qu'il se passe quand le bouton est cliqué
+	 * @param e the event to be processed
+	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		gP.getGameM().setNumLevel(0);

@@ -9,16 +9,22 @@ import java.io.InputStreamReader;
 
 public class TileManager {
 
-    public Tile[] tile;
+    public Tile[] tile;     //Tableau qui va contenir les images de toutes les tiles possibles
 
+    /**
+     * Constructeur de TileManager, appelle la fonction qui charge les images des tiles
+     */
     public TileManager() {
 
         tile = new Tile[14];
 
-        getTileimage();
+        loadimage();
     }
 
-    public void getTileimage() {
+    /**
+     * Charge les images des tiles
+     */
+    public void loadimage() {
         try {
 
             tile[0] = new Tile();
@@ -82,7 +88,11 @@ public class TileManager {
     }
 
 
-
+    /**
+     * Getter de l'image de la case en fonction de son indice
+     * @param index L'indice de l'image
+     * @return Renvoie l'image demandée
+     */
     public BufferedImage getTileIndex(int index) {
         return tile[index].getImage();
     }

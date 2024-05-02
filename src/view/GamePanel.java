@@ -38,8 +38,10 @@ public class GamePanel extends JPanel {
     private GameManager gameM;
     private KeyHandler keyH;
     //private Thread gameThread;
+
     /**
      * Constructeur de la classe GamePanel
+     * @param gameM Le GameManager
      */
     public GamePanel(GameManager gameM) {
         this.gameM = gameM;
@@ -59,7 +61,7 @@ public class GamePanel extends JPanel {
 
 
 //    /**
-//     * Démarre le thread qui va servir au rafraichissement de l'affichage
+//     * Démarre le timer qui va servir au rafraichissement de l'affichage
 //     */
 //    public void startGameTimer() {
 //        Timer timer = new Timer(16, new ActionListener() {
@@ -177,6 +179,10 @@ public class GamePanel extends JPanel {
         }
     }
 
+    /**
+     * Getter de gameM
+     * @return Renvoie le GameManager
+     */
     public GameManager getGameM() {
         return gameM;
     }

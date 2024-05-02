@@ -8,17 +8,31 @@ import java.io.IOException;
 public class Player extends Entity {
 
 
+    /**
+     * Constructeur de Player
+     */
     public Player() {
-        getPlayerImage();
+        loadImage();
     }
 
+    /**
+     * Définit les paramètres par défaut du joueur
+     * @param xRectangle La coordonée en x du coté gauche de la hitbox de l'entité
+     * @param yRectangle La coordonée en y du coté du haut de la hitbox de l'entité
+     * @param widthRectangle la largeur de la hitbox de l'entité
+     * @param heightRectangle la hauteur de la hitbox de l'entité
+     */
     @Override
     public void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle) {
         this.solidArea = new Rectangle(xRectangle, yRectangle, widthRectangle, heightRectangle);
         direction = "static";
     }
 
-    public void getPlayerImage() {
+    /**
+     * Charge les images du joueur
+     */
+    @Override
+    public void loadImage() {
 
         try {
             up1 = ImageIO.read(getClass().getResourceAsStream("/entity/player_up_01.png"));
@@ -36,6 +50,11 @@ public class Player extends Entity {
         }
     }
 
+    /**
+     * Getter de l'image actuelle du joueur en fonction de sa direction et son numéro de sprite
+     * @param direct String pour sélectionner une image en particulier (en fonction de la direction par exemple)
+     * @return Renvoie l'image demandée
+     */
     @Override
     public BufferedImage getImage(String direct) {
 
@@ -92,6 +111,15 @@ public class Player extends Entity {
         }
 
         return image;
+    }
+
+    /**
+     * Getter de l'image par défaut du joueur
+     * @return Renvoie l'image par défaut du joueur
+     */
+    @Override
+    public BufferedImage getImage() {
+        return down1;
     }
 
 }
