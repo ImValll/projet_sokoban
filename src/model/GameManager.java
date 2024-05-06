@@ -3,6 +3,7 @@ package model;
 import model.entity.Block;
 import model.entity.Entity;
 import model.entity.Player;
+import model.tiles.IceTiles;
 import model.tiles.PortalTiles;
 import model.tiles.SpecialTiles;
 import model.tiles.TileManager;
@@ -94,14 +95,24 @@ public class GameManager extends Observable {
                 mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 13;
                 specialTilesTab[j] = new PortalTiles(j);
             }
+            else if (specialTilesMap[i][0] == 1) {
+                mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 14;
+                specialTilesTab[j] = new IceTiles(j);
+            }
+
             j++;
-            if(entityMap[i][3] != -1) {
+            if(specialTilesMap[i][3] != -1) {
                 specialTilesTabCoordonate[j][0] = specialTilesMap[i][4];
                 specialTilesTabCoordonate[j][1] = specialTilesMap[i][5];
                 if (specialTilesMap[i][3] == 0) {
                     mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 13;
                     specialTilesTab[j] = new PortalTiles(j);
                 }
+                else if (specialTilesMap[i][3] == 1) {
+                    mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 14;
+                    specialTilesTab[j] = new IceTiles(j);
+                }
+
                 specialTilesTab[j - 1].setTwinTile(specialTilesTab[j]);
                 specialTilesTab[j].setTwinTile(specialTilesTab[j - 1]);
 
@@ -640,8 +651,12 @@ public class GameManager extends Observable {
      * Getter du tableau d'entité
      * @return Renvoie un tableau imbriqué des entitées en jeu
      */
-    public int[][] getEntityTab() {
+    public int[][] getEntityTabSettings() {
         return entityTabSettings;
+    }
+
+    public Entity[] getEntityTab() {
+        return entityTab;
     }
 
     /**
@@ -658,6 +673,10 @@ public class GameManager extends Observable {
      */
     public void setNbrSpecialTiles(int nbrSpecialTiles) {
         this.nbrSpecialTiles = nbrSpecialTiles;
+    }
+
+    public CollisionChecker getcChecker() {
+        return cChecker;
     }
 
     /**
@@ -685,6 +704,10 @@ public class GameManager extends Observable {
      */
     public int[] getCoordonateSpecialTiles(int i) {
         return specialTilesTabCoordonate[i];
+    }
+
+    public SpecialTiles getSpecialTilesTab(int i) {
+        return specialTilesTab[i];
     }
 
     /**

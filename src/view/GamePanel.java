@@ -162,7 +162,7 @@ public class GamePanel extends JPanel {
 
         image = gameM.getPlayer().getImage(gameM.getPlayer().getDirection());
 
-        g2.drawImage(image, gameM.getEntityTab()[0][0], gameM.getEntityTab()[0][1], tileSize, tileSize, null);
+        g2.drawImage(image, gameM.getEntityTabSettings()[0][0], gameM.getEntityTabSettings()[0][1], tileSize, tileSize, null);
 
     }
 
