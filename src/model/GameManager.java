@@ -25,18 +25,18 @@ public class GameManager extends Observable {
     private CollisionChecker cChecker = new CollisionChecker(); //La classe CollisionChecker (contient toutes les fonctions qui vérifient les collisions)
 	private FileReader fReader = new FileReader();      //La classe FileReader (charge les fichiers des niveaux)
 
-	private int mapTileNum[][];             // Liste des cases lu dans le fichier txt du niveau
+	private int[][] mapTileNum;             // Liste des cases lu dans le fichier txt du niveau
     private int nbrBlock;                   // Compte le nombre de blocks en jeu
     private int nbrFinish;                  // Compte le nombre de blocks sur des plaques de pressions
 
-    private int entityMap[][];              // Liste des entités lu dans le fichier txt du niveau
-    private int entityTabSettings[][];      // Liste des coordonnées et des vitesse des entités en jeu
-    private Entity entityTab[];             // Listes des entitéss en jeu
+    private int[][] entityMap;              // Liste des entités lu dans le fichier txt du niveau
+    private int[][] entityTabSettings;      // Liste des coordonnées et des vitesse des entités en jeu
+    private Entity[] entityTab;             // Listes des entitéss en jeu
     private int nbrEntity;                  // Nombre d'entité en jeu dans le niveau
 
-	private int specialTilesTabCoordonate[][];	    // Liste des coordonnées des cases spéciales en jeu
-    private SpecialTiles specialTilesTab[];	        // Liste des cases spéciales en jeu
-    private int specialTilesMap[][];                // Liste des cases spéciales lu dans le fichier txt du niveau
+	private int[][] specialTilesTabCoordonate;	    // Liste des coordonnées des cases spéciales en jeu
+    private SpecialTiles[] specialTilesTab;	        // Liste des cases spéciales en jeu
+    private int[][] specialTilesMap;                // Liste des cases spéciales lu dans le fichier txt du niveau
     private int nbrSpecialTiles;
 
     private int numLevel;           // Numéro du niveau
@@ -158,266 +158,263 @@ public class GameManager extends Observable {
      */
     public void updatePlayer(String direction) {
 
-        if(true) {
+		entityTab[0].setDirection(direction);
 
-            entityTab[0].setDirection(direction);
+		//CHECK TILE COLLISION
+		boolean collisionOn;
+		collisionOn = cChecker.checkEntityTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum);
 
-            //CHECK TILE COLLISION
-            boolean collisionOn;
-            collisionOn = cChecker.checkEntityTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum);
+		//S'il n'y a pas de mur devant le joueur
+		if(!collisionOn) {
 
-            //S'il n'y a pas de mur devant le joueur
-            if(!collisionOn) {
+			boolean avancer = false;
+			int i = 1;
+			int j = 1;
 
-                boolean avancer = false;
-                int i = 1;
-                int j = 1;
+			//Vérifie la direction et fais presque la même chose pour les 4 directions
+			switch(entityTab[0].getDirection()) {
+				case "up":
 
-                //Vérifie la direction et fais presque la même chose pour les 4 directions
-                switch(entityTab[0].getDirection()) {
-                    case "up":
+					//Parcourt toutes les entités en jeu et s'arrête s'il les as toutes parcouru, si le joueur ne
+					// pourra pas avancer ou si le joueur à pu avancer
+					while(i < entityTabSettings.length && !collisionOn && !avancer) {
 
-                        //Parcourt toutes les entités en jeu et s'arrête s'il les as toutes parcouru, si le joueur ne
-                        // pourra pas avancer ou si le joueur à pu avancer
-                        while(i < entityTabSettings.length && !collisionOn && !avancer) {
+						//Vérifie si l'entité est un block
+						if(entityTab[i] instanceof Block) {
 
-                            //Vérifie si l'entité est un block
-                            if(entityTab[i] instanceof Block) {
+							//Vérifie si le joueur touche ce block
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "up", entityTabSettings[0], entityTabSettings[i], tileSize)) {
 
-                                //Vérifie si le joueur touche ce block
-                                if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "up", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+								//Vérifie s'il y a un mur devant le block
+								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "up")) {
 
-                                    //Vérifie s'il y a un mur devant le block
-                                    if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "up")) {
+									//Parcourt toutes les entités en jeu et s'arrête si elle ont toute été parcourue
+									//ou si le block et le joueur ne peuvent pas avancer
+									while (j < entityTabSettings.length && !collisionOn) {
+										//Vérifie que l'entité sélectionnée n'est pas le block vérifié
+										if(j != i) {
+											//Vérifie que le block ne touche pas l'entité s'il avance
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "up", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+												collisionOn = true;
+											}
+										}
+										j++;
+									}
 
-                                        //Parcourt toutes les entités en jeu et s'arrête si elle ont toute été parcourue
-                                        //ou si le block et le joueur ne peuvent pas avancer
-                                        while (j < entityTabSettings.length && !collisionOn) {
-                                            //Vérifie que l'entité sélectionnée n'est pas le block vérifié
-                                            if(j != i) {
-                                                //Vérifie que le block ne touche pas l'entité s'il avance
-                                                if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "up", entityTabSettings[i], entityTabSettings[j], tileSize)) {
-                                                    collisionOn = true;
-                                                }
-                                            }
-                                            j++;
-                                        }
+									//Si le block peut avancer, appele la fonction qui le fais avancer
+									if(!collisionOn) {
+										updateBlock("up", i);
+										avancer = true;
+									}
+								}
+								else {
+									collisionOn = true;
+								}
+							}
+						}
+						i++;
+					}
 
-                                        //Si le block peut avancer, appele la fonction qui le fais avancer
-                                        if(!collisionOn) {
-                                            updateBlock("up", i);
-                                            avancer = true;
-                                        }
-                                    }
-                                    else {
-                                        collisionOn = true;
-                                    }
-                                }
-                            }
-                            i++;
-                        }
+					//Si le joueur peut avancer
+					if (!collisionOn) {
+						//Vérifie si le joueur s'apprête à toucher une case spéciale
+						int[] coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "up");
+						//Si aucune case spécial n'a été trouvée
+						if (coordonatesSpecialTiles[0] == -1) {
+							entityTabSettings[0][1] -= entityTabSettings[0][2];
+						}
+						else {
+							int k = 0;
+							boolean find = false;
+							int indexSpecialTile = 0;
+							//Boucle qui va chercher la special tile en question
+							while (!find) {
+								//Si elle est trouvée, enregistre son indice dans le tableau et arrête la boucle
+								if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+									find = true;
+									indexSpecialTile = k;
+								}
+								k++;
+							}
+							//Appelle la fonction qui gère ce qu'il se passe quand le joueur touche cette tile
+							SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+							tileSpecial.actionTile(this, 0, "up");
+						}
+					}
+					break;
+				case "down":
 
-                        //Si le joueur peut avancer
-                        if (!collisionOn) {
-                            //Vérifie si le joueur s'apprête à toucher une case spéciale
-                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "up");
-                            //Si aucune case spécial n'a été trouvée
-                            if (coordonatesSpecialTiles[0] == -1) {
-                                entityTabSettings[0][1] -= entityTabSettings[0][2];
-                            }
-                            else {
-                                int k = 0;
-                                boolean find = false;
-                                int indexSpecialTile = 0;
-                                //Boucle qui va chercher la special tile en question
-                                while (find == false) {
-                                    //Si elle est trouvée, enregistre son indice dans le tableau et arrête la boucle
-                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
-                                        find = true;
-                                        indexSpecialTile = k;
-                                    }
-                                    k++;
-                                }
-                                //Appelle la fonction qui gère ce qu'il se passe quand le joueur touche cette tile
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
-                                tileSpecial.actionTile(this, 0, "up");
-                            }
-                        }
-                        break;
-                    case "down":
+					while(i < entityTabSettings.length && !collisionOn && !avancer) {
+						if(entityTab[i] instanceof Block) {
 
-                        while(i < entityTabSettings.length && !collisionOn && !avancer) {
-                            if(entityTab[i] instanceof Block) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "down", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "down")) {
 
-                                if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "down", entityTabSettings[0], entityTabSettings[i], tileSize)) {
-                                    if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "down")) {
+									while (j < entityTabSettings.length && !collisionOn) {
+										if(j != i) {
 
-                                        while (j < entityTabSettings.length && !collisionOn) {
-                                            if(j != i) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "down", entityTabSettings[i], entityTabSettings[j], tileSize)) {
 
-                                                if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "down", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+												collisionOn = true;
+											}
+										}
+										j++;
+									}
 
-                                                    collisionOn = true;
-                                                }
-                                            }
-                                            j++;
-                                        }
+									if(!collisionOn) {
+										updateBlock("down", i);
+										avancer = true;
+									}
+								}
+								else {
+									collisionOn = true;
+								}
+							}
+						}
+						i++;
+					}
+					if (!collisionOn) {
+						int[] coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "down");
+						if (coordonatesSpecialTiles[0] == -1) {
+							entityTabSettings[0][1] += entityTabSettings[0][2];
+						}
+						else {
+							int k = 0;
+							boolean find = false;
+							int indexSpecialTile = 0;
+							while (!find) {
+								if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+									find = true;
+									indexSpecialTile = k;
+								}
+								k++;
+							}
+							SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+							tileSpecial.actionTile(this, 0, "down");
+						}
+					}
+					break;
+				case "left":
 
-                                        if(!collisionOn) {
-                                            updateBlock("down", i);
-                                            avancer = true;
-                                        }
-                                    }
-                                    else {
-                                        collisionOn = true;
-                                    }
-                                }
-                            }
-                            i++;
-                        }
-                        if (!collisionOn) {
-                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "down");
-                            if (coordonatesSpecialTiles[0] == -1) {
-                                entityTabSettings[0][1] += entityTabSettings[0][2];
-                            }
-                            else {
-                                int k = 0;
-                                boolean find = false;
-                                int indexSpecialTile = 0;
-                                while (find == false) {
-                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
-                                        find = true;
-                                        indexSpecialTile = k;
-                                    }
-                                    k++;
-                                }
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
-                                tileSpecial.actionTile(this, 0, "down");
-                            }
-                        }
-                        break;
-                    case "left":
+					while(i < entityTabSettings.length && !collisionOn && !avancer) {
+						if(entityTab[i] instanceof Block) {
 
-                        while(i < entityTabSettings.length && !collisionOn && !avancer) {
-                            if(entityTab[i] instanceof Block) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "left", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "left")) {
 
-                                if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "left", entityTabSettings[0], entityTabSettings[i], tileSize)) {
-                                    if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "left")) {
+									while (j < entityTabSettings.length && !collisionOn) {
+										if(j != i) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "left", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+												collisionOn = true;
+											}
+										}
+										j++;
+									}
 
-                                        while (j < entityTabSettings.length && !collisionOn) {
-                                            if(j != i) {
-                                                if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "left", entityTabSettings[i], entityTabSettings[j], tileSize)) {
-                                                    collisionOn = true;
-                                                }
-                                            }
-                                            j++;
-                                        }
+									if(!collisionOn) {
+										updateBlock("left", i);
+										avancer = true;
+									}
+								}
+								else {
+									collisionOn = true;
+								}
+							}
+						}
+						i++;
+					}
+					if (!collisionOn) {
+						int[] coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "left");
+						if (coordonatesSpecialTiles[0] == -1) {
+							entityTabSettings[0][0] -= entityTabSettings[0][2];
+						}
+						else {
+							int k = 0;
+							boolean find = false;
+							int indexSpecialTile = 0;
+							while (!find) {
+								if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+									find = true;
+									indexSpecialTile = k;
+								}
+								k++;
+							}
+							SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+							tileSpecial.actionTile(this, 0, "left");
+						}
+					}
+					break;
+				case "right":
 
-                                        if(!collisionOn) {
-                                            updateBlock("left", i);
-                                            avancer = true;
-                                        }
-                                    }
-                                    else {
-                                        collisionOn = true;
-                                    }
-                                }
-                            }
-                            i++;
-                        }
-                        if (!collisionOn) {
-                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "left");
-                            if (coordonatesSpecialTiles[0] == -1) {
-                                entityTabSettings[0][0] -= entityTabSettings[0][2];
-                            }
-                            else {
-                                int k = 0;
-                                boolean find = false;
-                                int indexSpecialTile = 0;
-                                while (find == false) {
-                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
-                                        find = true;
-                                        indexSpecialTile = k;
-                                    }
-                                    k++;
-                                }
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
-                                tileSpecial.actionTile(this, 0, "left");
-                            }
-                        }
-                        break;
-                    case "right":
+					while(i < entityTabSettings.length && !collisionOn && !avancer) {
+						if(entityTab[i] instanceof Block) {
 
-                        while(i < entityTabSettings.length && !collisionOn && !avancer) {
-                            if(entityTab[i] instanceof Block) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "right", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "right")) {
 
-                                if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "right", entityTabSettings[0], entityTabSettings[i], tileSize)) {
-                                    if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "right")) {
+									while (j < entityTabSettings.length && !collisionOn) {
+										if(j != i) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "right", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+												collisionOn = true;
+											}
+										}
+										j++;
+									}
 
-                                        while (j < entityTabSettings.length && !collisionOn) {
-                                            if(j != i) {
-                                                if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "right", entityTabSettings[i], entityTabSettings[j], tileSize)) {
-                                                    collisionOn = true;
-                                                }
-                                            }
-                                            j++;
-                                        }
-
-                                        if(!collisionOn) {
-                                            updateBlock("right", i);
-                                            avancer = true;
-                                        }
-                                    }
-                                    else {
-                                        collisionOn = true;
-                                    }
-                                }
-                            }
-                            i++;
-                        }
-                        if (!collisionOn) {
-                            int coordonatesSpecialTiles[] = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "right");
-                            if (coordonatesSpecialTiles[0] == -1) {
-                                if (cChecker.checkEntityFinishTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum)) {
-                                    nextLevel();
-                                }
-                                else {
-                                    entityTabSettings[0][0]  += entityTabSettings[0][2];
-                                }
-                            }
-                            else {
-                                int k = 0;
-                                boolean find = false;
-                                int indexSpecialTile = 0;
-                                while (find == false) {
-                                    if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
-                                        find = true;
-                                        indexSpecialTile = k;
-                                    }
-                                    k++;
-                                }
-                                SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
-                                tileSpecial.actionTile(this, 0, "right");
-                            }
-                        }
-                        break;
-                }
-            }
+									if(!collisionOn) {
+										updateBlock("right", i);
+										avancer = true;
+									}
+								}
+								else {
+									collisionOn = true;
+								}
+							}
+						}
+						i++;
+					}
+					if (!collisionOn) {
+						int[] coordonatesSpecialTiles = cChecker.checkEntitySpecialTile(entityTab[0], entityTabSettings[0], tileSize, mapTileNum, "right");
+						if (coordonatesSpecialTiles[0] == -1) {
+							if (cChecker.checkEntityFinishTile(entityTab[0], entityTabSettings[0], tileSize, tileM, mapTileNum)) {
+								nextLevel();
+							}
+							else {
+								entityTabSettings[0][0]  += entityTabSettings[0][2];
+							}
+						}
+						else {
+							int k = 0;
+							boolean find = false;
+							int indexSpecialTile = 0;
+							while (!find) {
+								if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
+									find = true;
+									indexSpecialTile = k;
+								}
+								k++;
+							}
+							SpecialTiles tileSpecial = specialTilesTab[indexSpecialTile];
+							tileSpecial.actionTile(this, 0, "right");
+						}
+					}
+					break;
+			}
+		}
 
 
-            //Cette partie sert à modifier l'image du joueur tout les 8 déplacements
-            entityTab[0].setSpriteCounter(entityTab[0].getSpriteCounter() + 1);
-            if(entityTab[0].getSpriteCounter() > 6) {
-                if(entityTab[0].getSpriteNum() != 4) {
-                    entityTab[0].setSpriteNum(entityTab[0].getSpriteNum() + 1);
-                }
-                else {
-                    entityTab[0].setSpriteNum(1);
-                }
-                entityTab[0].setSpriteCounter(0);
-            }
-        }
-//entityTab[0].setDirection("static");
+		//Cette partie sert à modifier l'image du joueur tout les 8 déplacements
+		entityTab[0].setSpriteCounter(entityTab[0].getSpriteCounter() + 1);
+		if(entityTab[0].getSpriteCounter() > 6) {
+			if(entityTab[0].getSpriteNum() != 4) {
+				entityTab[0].setSpriteNum(entityTab[0].getSpriteNum() + 1);
+			}
+			else {
+				entityTab[0].setSpriteNum(1);
+			}
+			entityTab[0].setSpriteCounter(0);
+		}
+		//entityTab[0].setDirection("static");
     }
 
     /**
@@ -448,7 +445,7 @@ public class GameManager extends Observable {
                     boolean find = false;
                     int indexSpecialTile = 0;
                     //Cherche la case special en question
-                    while (find == false) {
+                    while (!find) {
                         if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
                             find = true;
                             indexSpecialTile = k;
@@ -486,7 +483,7 @@ public class GameManager extends Observable {
                     int k = 0;
                     boolean find = false;
                     int indexSpecialTile = 0;
-                    while (find == false) {
+                    while (!find) {
                         if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
                             find = true;
                             indexSpecialTile = k;
@@ -524,7 +521,7 @@ public class GameManager extends Observable {
                     int k = 0;
                     boolean find = false;
                     int indexSpecialTile = 0;
-                    while (find == false) {
+                    while (!find) {
                         if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
                             find = true;
                             indexSpecialTile = k;
@@ -562,7 +559,7 @@ public class GameManager extends Observable {
                     int k = 0;
                     boolean find = false;
                     int indexSpecialTile = 0;
-                    while (find == false) {
+                    while (!find) {
                         if(specialTilesTabCoordonate[k][0] == coordonatesSpecialTiles[0] && specialTilesTabCoordonate[k][1] == coordonatesSpecialTiles[1]) {
                             find = true;
                             indexSpecialTile = k;
@@ -618,7 +615,7 @@ public class GameManager extends Observable {
      * @return Renvoie une liste d'entités contenant tout les blocks en jeu
      */
     public Entity[] getBlock() {
-        Entity blockTab[] = new Entity[nbrBlock];
+        Entity[] blockTab = new Entity[nbrBlock];
         int j = 0;
         for(int i = 0; i < entityTab.length; i++) {
             if(entityTab[i] instanceof Block) {
@@ -634,8 +631,8 @@ public class GameManager extends Observable {
      * Getter des coordonnées des blocks en jeu
      * @return Renvoie une liste imbriqué contenant les coordonées des blocks en jeu
      */
-    public int[][] getBlockSettings() {
-        int blockTab[][] = new int[nbrBlock][3];
+    public int[][] getBlockSettings()  {
+        int[][] blockTab = new int[nbrBlock][3];
         int j = 0;
         for(int i = 0; i < entityTabSettings.length; i++) {
             if(entityTab[i] instanceof Block) {
@@ -700,7 +697,7 @@ public class GameManager extends Observable {
      * @param i L'indice de l'entité dans le tableau des entité
      * @param coordonates Les nouvelles coordonées de l'entité
      */
-    public void setCoordonateEntity(int i, int coordonates[]) {
+    public void setCoordonateEntity(int i, int[] coordonates) {
         int[] newCoordinates = new int[]{coordonates[0], coordonates[1], entityTabSettings[i][2]};
         entityTabSettings[i] = newCoordinates;
     }

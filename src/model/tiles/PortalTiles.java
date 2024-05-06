@@ -23,8 +23,8 @@ public class PortalTiles extends SpecialTiles{
 	 */
 	@Override
 	public void actionTile(GameManager gameM, int indexEntity, String direction) {
-		int coordonateTwin[] = gameM.getCoordonateSpecialTiles(twinTile.indexTab);
-		int finalCoordonates[];
+		int[] coordonateTwin = gameM.getCoordonateSpecialTiles(twinTile.indexTab);
+		int[] finalCoordonates;
 
 		switch (direction) {
 			case "up":

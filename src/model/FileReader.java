@@ -38,7 +38,7 @@ public class FileReader {
 			for(int i = 0; i < nbrLine; i++) {
 				line = br.readLine();
 
-				String items[] = line.split(" ");
+				String[] items = line.split(" ");
 
 				entityMap[i][0] = Integer.parseInt(items[0]);
 				entityMap[i][1] = Integer.parseInt(items[1]);
@@ -80,13 +80,13 @@ public class FileReader {
 			}
 			br.reset();
 
-			int specialTilesMap[][] = new int[nbrLine][6];
+			int[][] specialTilesMap = new int[nbrLine][6];
 			int nbrTiles = 0;
 
 			for(int i = 0; i < nbrLine; i++) {
 				line = br.readLine();
 
-				String items[] = line.split(" ");
+				String[] items = line.split(" ");
 
 				specialTilesMap[i][0] = Integer.parseInt(items[0]);
 				specialTilesMap[i][1] = Integer.parseInt(items[1]);
@@ -109,8 +109,7 @@ public class FileReader {
 			return specialTilesMap;
 		}catch(Exception e) {
 			System.out.println("Erreur de lecture du fichier de special tiles");
-			int specialTilesMap[][] = new int[0][0];
-			return specialTilesMap;
+			return new int[0][0];
 		}
 	}
 
@@ -123,7 +122,7 @@ public class FileReader {
 	 * (si une erreur se produit, renvoie un tableau de taille [0][0])
 	 */
 	public int[][] loadMap(String filePath, int maxScreenCol, int maxScreenRow) {
-		int mapTileNum[][] = new int[maxScreenCol][maxScreenRow];
+		int[][] mapTileNum = new int[maxScreenCol][maxScreenRow];
 		try {
 			InputStream is = getClass().getResourceAsStream(filePath);
 			BufferedReader br = new BufferedReader(new InputStreamReader(is));
@@ -134,7 +133,7 @@ public class FileReader {
 				String line = br.readLine();
 
 				while(col < maxScreenCol) {
-					String numbers[] = line.split(" ");
+					String[] numbers = line.split(" ");
 
 					int num = Integer.parseInt(numbers[col]);
 

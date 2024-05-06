@@ -43,13 +43,13 @@ public class IceTiles extends SpecialTiles {
 				break;
 		}
 
-		int coordonatesSpecialTiles[] = gameM.getcChecker().checkEntitySpecialTile(gameM.getEntityTab()[indexEntity], oldCoordonateEntity, gameM.getTileSize(), gameM.getMapTileNum(), direction);
+		int[] coordonatesSpecialTiles = gameM.getcChecker().checkEntitySpecialTile(gameM.getEntityTab()[indexEntity], oldCoordonateEntity, gameM.getTileSize(), gameM.getMapTileNum(), direction);
 		if(coordonatesSpecialTiles[0] != -1) {
 			int k = 0;
 			boolean find = false;
 			int indexSpecialTile = 0;
 			//Boucle qui va chercher la special tile en question
-			while (find == false) {
+			while (!find) {
 				//Si elle est trouvée, enregistre son indice dans le tableau et arrête la boucle
 				if(gameM.getCoordonateSpecialTiles(k)[0] == coordonatesSpecialTiles[0] && gameM.getCoordonateSpecialTiles(k)[1] == coordonatesSpecialTiles[1]) {
 					find = true;

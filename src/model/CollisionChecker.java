@@ -24,7 +24,7 @@ public class CollisionChecker {
      * @param mapTileNum Le tableau des tiles en jeu
      * @return Renvoie si une colision se produit ou non si l'entité avance
      */
-    public boolean checkEntityTile(Entity entity, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][]) {
+    public boolean checkEntityTile(Entity entity, int[] entityCoordinate, int tileSize, TileManager tileM, int[][] mapTileNum) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + entity.getSolidArea().x + entity.getSolidArea().width;
@@ -45,7 +45,7 @@ public class CollisionChecker {
                 entityTopRow = (entityTopWorldY - entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityTopRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -53,7 +53,7 @@ public class CollisionChecker {
                 entityBottomRow = (entityBottomWorldY + entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityBottomRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -61,7 +61,7 @@ public class CollisionChecker {
                 entityLeftCol = (entityLeftWorldX - entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityLeftCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -69,7 +69,7 @@ public class CollisionChecker {
                 entityRightCol = (entityRightWorldX + entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityRightCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -88,7 +88,7 @@ public class CollisionChecker {
      * @param mapTileNum Le tableau des tiles en jeu
      * @return Renvoie si l'entité est dans la porte de sortie ouverte ou non
      */
-    public boolean checkEntityFinishTile(Entity entity, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][]) {
+    public boolean checkEntityFinishTile(Entity entity, int[] entityCoordinate, int tileSize, TileManager tileM, int[][] mapTileNum) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + entity.getSolidArea().x + entity.getSolidArea().width;
@@ -107,7 +107,7 @@ public class CollisionChecker {
         entityRightCol = (entityRightWorldX + entityCoordinate[2])/tileSize;
         tileNum1 = mapTileNum[entityRightCol][entityTopRow];
         tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
-        if(tileM.tile[tileNum1].isExit() == true || tileM.tile[tileNum2].isExit() == true) {
+        if(tileM.tile[tileNum1].isExit() || tileM.tile[tileNum2].isExit()) {
             exit = true;
         }
 
@@ -123,7 +123,7 @@ public class CollisionChecker {
      * @param direction La direction de l'entité
      * @return Renvoie si l'entité entre en collision avec une case spéciale ou non
      */
-    public int[] checkEntitySpecialTile(Entity entity, int entityCoordinate[], int tileSize, int mapTileNum[][], String direction) {
+    public int[] checkEntitySpecialTile(Entity entity, int[] entityCoordinate, int tileSize, int[][] mapTileNum, String direction) {
 
         int entityLeftWorldX = entityCoordinate[0] + entity.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + entity.getSolidArea().x + entity.getSolidArea().width;
@@ -137,7 +137,7 @@ public class CollisionChecker {
 
         int tileNum1, tileNum2;
 
-        int coordonatesTile[] = new int[]{-1, -1};
+        int[] coordonatesTile = new int[]{-1, -1};
 
         switch(direction) {
             case "up":
@@ -207,7 +207,7 @@ public class CollisionChecker {
      * @param tileSize La tailles des cases en jeu
      * @return Renvoie s'il y a ou non collision entre les deux entités
      */
-    public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int entity1Coordinate[], int entity2Coordinate[], int tileSize) {
+    public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int[] entity1Coordinate, int[] entity2Coordinate, int tileSize) {
 
         boolean collision = false;
 
@@ -307,7 +307,7 @@ public class CollisionChecker {
      * @param direction La direction du block
      * @return Renvoie si le block entre en collision avec un mur s'il est poussé
      */
-    public boolean checkBlock(Entity block, int entityCoordinate[], int tileSize, TileManager tileM, int mapTileNum[][], String direction) {
+    public boolean checkBlock(Entity block, int[] entityCoordinate, int tileSize, TileManager tileM, int[][] mapTileNum, String direction) {
         int entityLeftWorldX = entityCoordinate[0] + block.getSolidArea().x;
         int entityRightWorldX = entityCoordinate[0] + block.getSolidArea().x + block.getSolidArea().width;
         int entityTopWorldY = entityCoordinate[1] + block.getSolidArea().y;
@@ -327,7 +327,7 @@ public class CollisionChecker {
                 entityTopRow = (entityTopWorldY - entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityTopRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -335,7 +335,7 @@ public class CollisionChecker {
                 entityBottomRow = (entityBottomWorldY + entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityBottomRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -343,7 +343,7 @@ public class CollisionChecker {
                 entityLeftCol = (entityLeftWorldX - entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityLeftCol][entityTopRow];
                 tileNum2 = mapTileNum[entityLeftCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
@@ -351,7 +351,7 @@ public class CollisionChecker {
                 entityRightCol = (entityRightWorldX + entityCoordinate[2])/tileSize;
                 tileNum1 = mapTileNum[entityRightCol][entityTopRow];
                 tileNum2 = mapTileNum[entityRightCol][entityBottomRow];
-                if(tileM.tile[tileNum1].isCollision() == true || tileM.tile[tileNum2].isCollision() == true) {
+                if(tileM.tile[tileNum1].isCollision() || tileM.tile[tileNum2].isCollision()) {
                     collison = true;
                 }
                 break;
