@@ -135,7 +135,7 @@ public class GamePanel extends JPanel {
 
         while(col < maxScreenCol && row < maxScreenRow) {
 
-            int mapTileNum[][] = gameM.getMapTileNum();
+            int[][] mapTileNum = gameM.getMapTileNum();
 
             int tileNum = mapTileNum[col][row];
 
