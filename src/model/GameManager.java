@@ -655,6 +655,10 @@ public class GameManager extends Observable {
         return entityTabSettings;
     }
 
+    /**
+     * Getter de entityTab
+     * @return renvoie le tableau des entité
+     */
     public Entity[] getEntityTab() {
         return entityTab;
     }
@@ -675,6 +679,10 @@ public class GameManager extends Observable {
         this.nbrSpecialTiles = nbrSpecialTiles;
     }
 
+    /**
+     * Getter de CollisionChecker
+     * @return renvoie le CollisionChecker
+     */
     public CollisionChecker getcChecker() {
         return cChecker;
     }
@@ -706,6 +714,11 @@ public class GameManager extends Observable {
         return specialTilesTabCoordonate[i];
     }
 
+    /**
+     * Getter d'une case spéciale
+     * @param i L'index de la case spéciale à renvoyer
+     * @return Renvoie la case spéciale demandée
+     */
     public SpecialTiles getSpecialTilesTab(int i) {
         return specialTilesTab[i];
     }

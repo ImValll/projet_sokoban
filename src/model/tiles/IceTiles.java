@@ -4,10 +4,21 @@ import model.GameManager;
 
 public class IceTiles extends SpecialTiles {
 
+	/**
+	 * Constructeur de IceTiles
+	 * @param indexTab Son index dans le tableau des cases spéciales
+	 */
 	public IceTiles(int indexTab) {
 		super(indexTab);
 	}
 
+	/**
+	 * Ce qu'il se passe quand l'entité marche sur un bloc de glace : avance de la vitesse de l'entité puis vérifie elle
+	 * est à nouveau sur une case spécial
+	 * @param gameM Le game manager
+	 * @param indexEntity L'indice de l'entité dans le tableau des entités
+	 * @param direction La direction par laquelle entre l'entité
+	 */
 	@Override
 	public void actionTile(GameManager gameM, int indexEntity, String direction) {
 		int[] finalCoordonates;
