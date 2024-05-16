@@ -22,6 +22,7 @@ public class GameFrame extends JFrame implements Observer {
 
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
 		this.setTitle("SEAU CO BANC"); // Définit le titre de la fenêtre
+		this.setResizable(false);
 
 		// Crée un GamePanel (un JPanel) et l'ajoute à la fenêtre
 		gamepanel = new GamePanel(gM);
