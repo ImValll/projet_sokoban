@@ -18,13 +18,13 @@ public class TileManager {
 
         tile = new Tile[15];
 
-        loadimage();
+        loadImage();
     }
 
     /**
      * Charge les images des tiles
      */
-    public void loadimage() {
+    public void loadImage() {
         try {
 
             tile[0] = new Tile();       //Le sol
@@ -81,7 +81,7 @@ public class TileManager {
             // A partir d'ici : Tiles spécial, si on ajoute une tile normal, augmenter l'index de toute les tiles spéciales
             // Et modifier 8 lignes dans la fonction checkEntitySpecialTile de CollisionChecker.
 
-            // Si on ajoute une case spécial : ajouter sa classe, modifier set settings de Tile Manager et ajouter son image
+            // Si on ajoute une case spécial : ajouter sa classe, modifier loadimage de Tile Manager et ajouter son image
 
             tile[13] = new Tile();  //Les portails
             tile[13].image = ImageIO.read(getClass().getResourceAsStream("/tiles/portal_01.png"));
