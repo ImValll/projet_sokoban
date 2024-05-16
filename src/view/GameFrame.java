@@ -37,7 +37,7 @@ public class GameFrame extends JFrame implements Observer {
 
 		// Crée un bouton pour retourner au menu
 		JButton menuButton = new JButton("Menu");
-		menuButton.addActionListener(new MenuButtonListener());
+		menuButton.addActionListener(new MenuButtonListener(this));
 
 		// Crée un JPanel pour contenir le bouton de redémarrage
 		JPanel buttonPanel = new JPanel();
