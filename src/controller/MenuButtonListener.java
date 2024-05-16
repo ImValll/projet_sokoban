@@ -1,5 +1,7 @@
 package controller;
 
+import model.GameManager;
+import view.GameFrame;
 import view.GamePanel;
 
 import java.awt.event.ActionEvent;
@@ -12,6 +14,5 @@ public class MenuButtonListener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-
 	}
 }
