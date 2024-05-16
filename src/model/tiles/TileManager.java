@@ -87,7 +87,7 @@ public class TileManager {
             tile[13].image = ImageIO.read(getClass().getResourceAsStream("/tiles/portal_01.png"));
 
             tile[14] = new Tile();  //Les blocs de glaces
-            tile[14].image = ImageIO.read(getClass().getResourceAsStream("/tiles/door_01.png"));
+            tile[14].image = ImageIO.read(getClass().getResourceAsStream("/tiles/ice_01.png"));
         }catch(IOException e) {
             e.printStackTrace();
         }
