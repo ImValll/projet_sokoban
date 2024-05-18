@@ -59,6 +59,26 @@ public class GameManager extends Observable {
             mapTileNum = fReader.loadMap("/maps/level01.txt", col, row);
             specialTilesMap = fReader.getSpecialTiles("/maps/level01SpecialTiles.txt", this);
         }
+		else if(numLevel == 1) {
+			entityMap = fReader.getSettingsEntity("/maps/level02Entity.txt", tileSize, this);
+			mapTileNum = fReader.loadMap("/maps/level02.txt", col, row);
+			specialTilesMap = fReader.getSpecialTiles("/maps/level02SpecialTiles.txt", this);
+		}
+		else if(numLevel == 2) {
+			entityMap = fReader.getSettingsEntity("/maps/level03Entity.txt", tileSize, this);
+			mapTileNum = fReader.loadMap("/maps/level03.txt", col, row);
+			specialTilesMap = fReader.getSpecialTiles("/maps/level03SpecialTiles.txt", this);
+		}
+		else if(numLevel == 3) {
+			entityMap = fReader.getSettingsEntity("/maps/level04Entity.txt", tileSize, this);
+			mapTileNum = fReader.loadMap("/maps/level04.txt", col, row);
+			specialTilesMap = fReader.getSpecialTiles("/maps/level04SpecialTiles.txt", this);
+		}
+		else if(numLevel == 4) {
+			entityMap = fReader.getSettingsEntity("/maps/level05Entity.txt", tileSize, this);
+			mapTileNum = fReader.loadMap("/maps/level05.txt", col, row);
+			specialTilesMap = fReader.getSpecialTiles("/maps/level05SpecialTiles.txt", this);
+		}
         else {
             entityMap = fReader.getSettingsEntity("/maps/endLevelEntity.txt", tileSize, this);
             mapTileNum = fReader.loadMap("/maps/endLevel.txt", col, row);
