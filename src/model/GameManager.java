@@ -44,9 +44,9 @@ public class GameManager extends Observable {
     /**
      * Constructeur de la classe GameManager, définit le numéro de niveau à 0 et lance la fonction setSettings
      */
-    public GameManager() {
-        this.numLevel = 0;
-    }
+    public GameManager() {this.numLevel = 0;}
+
+    public void setlevel(int numLevel) {this.numLevel = numLevel;}
 
     /**
      * Initialise les paramètres du niveau (place les tiles, les entités et les tiles specials du niveau)

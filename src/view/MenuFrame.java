@@ -1,9 +1,7 @@
 package view;
 
-import controller.MenuButtonListener;
+import controller.SelectButtonListener;
 import controller.StartButtonListener;
-import model.GameManager;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -15,13 +13,13 @@ public class MenuFrame extends JFrame {
         this.setTitle("SEAU CO BANC"); // Définit le titre de la fenêtre
         this.setResizable(false);
 
-        // Crée un bouton pour recommencer le niveau
-        JButton startButton = new JButton("Commencer à jouer");
+        // Crée un bouton pour commencer à jouer
+        JButton startButton = new JButton("Commencer a jouer");
         startButton.addActionListener(new StartButtonListener(this));
 
-        // Crée un bouton pour retourner au niveau 1
+        // Crée un bouton qui ouvre le menu de selection des niveaux
         JButton selectButton = new JButton("Selectionner un niveau");
-        selectButton.addActionListener(new StartButtonListener(this));
+        selectButton.addActionListener(new SelectButtonListener(this));
 
         // Crée un JPanel pour contenir le bouton de redémarrage
         JPanel buttonPanel = new JPanel();

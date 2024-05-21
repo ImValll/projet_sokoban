@@ -1,10 +1,7 @@
 package controller;
 
-import model.GameManager;
 import view.GameFrame;
-import view.GamePanel;
 import view.MenuFrame;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
