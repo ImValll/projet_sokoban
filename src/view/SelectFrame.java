@@ -32,17 +32,24 @@ public class SelectFrame extends JFrame {
         JButton retour = new JButton("Retour");
         retour.addActionListener(new MenuFromSelectButtonListener(this));
 
-        // Crée un JPanel pour contenir le bouton de redémarrage
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(premierNiveau);
-        buttonPanel.add(deuxiemeNiveau);
-        buttonPanel.add(troisiemeNiveau);
-        buttonPanel.add(quatriemeNiveau);
-        buttonPanel.add(cinquiemeNiveau);
-        buttonPanel.add(retour);
+        // Crée un JPanel pour contenir les boutons de lancement de chaque niveau
+        JPanel levelButtonPanel = new JPanel();
+        levelButtonPanel.setLayout(new BoxLayout(levelButtonPanel, BoxLayout.X_AXIS));
+        levelButtonPanel.add(premierNiveau);
+        levelButtonPanel.add(deuxiemeNiveau);
+        levelButtonPanel.add(troisiemeNiveau);
+        levelButtonPanel.add(quatriemeNiveau);
+        levelButtonPanel.add(cinquiemeNiveau);
 
-        // Ajoute le JPanel contenant le bouton en dessous du GamePanel dans le JFrame
-        this.add(buttonPanel, BorderLayout.SOUTH);
+        // Création d'un JPanel pour contenir le bouton de retour
+        JPanel returnButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        returnButtonPanel.add(retour);
+
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel.add(levelButtonPanel, BorderLayout.CENTER);
+        mainPanel.add(returnButtonPanel, BorderLayout.SOUTH);
+
+        this.add(mainPanel);
 
         this.pack();  // Place la fenêtre
 
