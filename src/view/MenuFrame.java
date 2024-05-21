@@ -9,29 +9,50 @@ public class MenuFrame extends JFrame {
 
     public MenuFrame() {
 
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
-        this.setTitle("SEAU CO BANC"); // Définit le titre de la fenêtre
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setTitle("SEAU CO BANC");
         this.setResizable(false);
 
-        // Crée un bouton pour commencer à jouer
-        JButton startButton = new JButton("Commencer a jouer");
+        // Création d'un bouton stylisé pour commencer à jouer
+        JButton startButton = createStyledButton("Commencer a jouer");
         startButton.addActionListener(new StartButtonListener(this));
 
-        // Crée un bouton qui ouvre le menu de selection des niveaux
-        JButton selectButton = new JButton("Selectionner un niveau");
+        // Création d'un bouton stylisé qui ouvre le menu de sélection des niveaux
+        JButton selectButton = createStyledButton("Selectionner un niveau");
         selectButton.addActionListener(new SelectButtonListener(this));
 
-        // Crée un JPanel pour contenir le bouton de redémarrage
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(startButton);
-        buttonPanel.add(selectButton);
+        // Crée un JPanel pour contenir les boutons
+        JPanel buttonPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridwidth = GridBagConstraints.REMAINDER;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(10, 10, 10, 10); // Marge entre les boutons
 
-        // Ajoute le JPanel contenant le bouton en dessous du GamePanel dans le JFrame
-        this.add(buttonPanel, BorderLayout.SOUTH);
+        // Ajoute les boutons au JPanel
+        buttonPanel.add(startButton, gbc);
+        buttonPanel.add(selectButton, gbc);
 
-        this.pack();  // Place la fenêtre
+        // Ajoute le JPanel contenant les boutons en dessous du GamePanel dans le JFrame
+        this.add(buttonPanel, BorderLayout.CENTER);
 
-        this.setLocationRelativeTo(null); // Définit la position relative de la fenêtre sur l'écran
-        this.setVisible(true);    // Rend la fenêtre visible
+        // Définir une taille personnalisée
+        int width = 300; // largeur souhaitée
+        int height = 300; // hauteur souhaitée
+        this.setSize(width, height);
+
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
+    }
+
+    // Méthode pour créer un bouton stylisé
+    private JButton createStyledButton(String text) {
+        JButton button = new JButton(text);
+        button.setBackground(new Color(51, 153, 255)); // Couleur de fond
+        button.setForeground(Color.WHITE); // Couleur du texte
+        button.setFont(new Font("Arial", Font.BOLD, 20)); // Police et taille de police
+        button.setFocusPainted(false); // Supprime la bordure de focus
+        button.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25)); // Ajoute des marges
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Curseur de la main
+        return button;
     }
 }
