@@ -37,7 +37,7 @@ public class Block extends Entity {
         //Vérifie s'il y a un mur devant le block
         if(gameM.getcChecker().checkBlock(this, entityCoordonate, gameM.getTileSize(), gameM.getTileM(), gameM.getMapTileNum(), direction)) {
             collisionOn = true;
-            System.out.println("mur");
+
         }
         else {
             int i = 0;
@@ -50,7 +50,7 @@ public class Block extends Entity {
                     //Vérifie que le block ne touche pas l'entité s'il avance
                     if(gameM.getcChecker().checkEntityEntity(this, gameM.getEntityTab()[i], direction, entityCoordonate, gameM.getEntityTabSettings()[i])) {
                         collisionOn = true;
-                        System.out.println("block");
+
                     }
                 }
                 i++;

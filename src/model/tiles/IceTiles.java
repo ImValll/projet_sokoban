@@ -61,7 +61,7 @@ public class IceTiles extends SpecialTiles {
 				break;
 			case "right":
 				finalCoordonates = new int[]{gameM.getEntityTabSettings()[indexEntity][0] + gameM.getEntityTabSettings()[indexEntity][2], gameM.getEntityTabSettings()[indexEntity][1]};
-				System.out.println("ici");
+
 				if(gameM.getEntityTab()[indexEntity].canMove(direction, indexEntity, gameM, gameM.getEntityTabSettings()[indexEntity])) {
 					gameM.setCoordonateEntity(indexEntity, finalCoordonates);
 				}
