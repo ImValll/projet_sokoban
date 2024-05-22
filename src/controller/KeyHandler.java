@@ -7,7 +7,6 @@ import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener {
     GameManager gM;
-    private boolean upPressed, downPressed, leftPressed, rightPressed; // Booléen qui gère si les cases pour les mouvements sont appuyées
 
     /**
      * Constructeur de KeyHandler
@@ -67,37 +66,5 @@ public class KeyHandler implements KeyListener {
         if(code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) {
             gM.refresh("static");
         }
-    }
-
-    /**
-     * Getter de la variable qui gère si la touche pour monter est appuyée
-     * @return Renvoie le booleéen qui gère si la case pour monter est appuyée
-     */
-    public boolean isUpPressed() {
-        return upPressed;
-    }
-
-    /**
-     * Getter de la variable qui gère si la touche pour descendre est appuyée
-     * @return Renvoie le booleéen qui gère si la case pour descendre est appuyée
-     */
-    public boolean isDownPressed() {
-        return downPressed;
-    }
-
-    /**
-     * Getter de la variable qui gère si la touche pour aller à gauche est appuyée
-     * @return Renvoie le booleéen qui gère si la case pour aller à gauche est appuyée
-     */
-    public boolean isLeftPressed() {
-        return leftPressed;
-    }
-
-    /**
-     * Getter de la variable qui gère si la touche pour aller à droite est appuyée
-     * @return Renvoie le booleéen qui gère si la case pour aller à droite est appuyée
-     */
-    public boolean isRightPressed() {
-        return rightPressed;
     }
 }

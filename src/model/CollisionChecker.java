@@ -1,11 +1,8 @@
 package model;
 
 import model.entity.Block;
-import model.entity.Player;
 import model.tiles.TileManager;
 import model.entity.Entity;
-
-import java.util.Arrays;
 
 public class CollisionChecker {
 
@@ -204,10 +201,9 @@ public class CollisionChecker {
      * @param direction La direction de la première entité
      * @param entity1Coordinate Les coordonées de la première entité
      * @param entity2Coordinate Les coordonées de la deuxième entité
-     * @param tileSize La tailles des cases en jeu
      * @return Renvoie s'il y a ou non collision entre les deux entités
      */
-    public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int[] entity1Coordinate, int[] entity2Coordinate, int tileSize) {
+    public boolean checkEntityEntity(Entity entity1, Entity entity2, String direction, int[] entity1Coordinate, int[] entity2Coordinate) {
 
         boolean collision = false;
 

@@ -1,9 +1,6 @@
 package model.tiles;
 
 import model.GameManager;
-import model.entity.Entity;
-
-import java.util.Arrays;
 
 public class PortalTiles extends SpecialTiles{
 

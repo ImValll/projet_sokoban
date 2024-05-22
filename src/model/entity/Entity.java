@@ -2,20 +2,16 @@ package model.entity;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 
 public abstract class Entity {
 
 
-    protected BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, right1, right2;
-    protected String direction;
+    protected BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, right1, right2;   //Des variables pour stocker les images
+    protected String direction;     //Contiendra la direction de l'entité
 
-    protected int spriteCounter = 0;
-    protected int spriteNum = 1;
-    protected Rectangle solidArea;
-    protected boolean collisionOn = false;
+    protected int spriteCounter = 0;    //Pour gérer les sprites de l'entités quand elle est animée
+    protected int spriteNum = 1;        //Pour gérer les sprites de l'entités quand elle est animée
+    protected Rectangle solidArea;      //La zone de colision de l'entité
 
     /**
      * Getter de la direction
@@ -42,13 +38,6 @@ public abstract class Entity {
     }
 
     /**
-     * Définit les paramètres par défaut de l'entité
-     */
-    public void setDefaultValues() {
-
-    }
-
-    /**
      * Getter de l'image de l'entité
      * @param string String pour sélectionner une image en particulier (en fonction de la direction par exemple)
      * @return Renvoie l'image demandée
@@ -63,13 +52,6 @@ public abstract class Entity {
      */
     public abstract BufferedImage getImage();
 
-    /**
-     * Définit les colision de l'entité
-     * @param collisionOn Booléen pour activer ou non la collision de l'entité
-     */
-    public void setCollisionOn(boolean collisionOn) {
-        this.collisionOn = collisionOn;
-    }
 
     /**
      * Getter du numéro de Sprite

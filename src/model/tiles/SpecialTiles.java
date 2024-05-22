@@ -23,14 +23,6 @@ public abstract class SpecialTiles extends Tile {
 	}
 
 	/**
-	 * Getter de la tile jumelle
-	 * @return Renvoie la tile jumelle
-	 */
-	public SpecialTiles getTwinTile() {
-		return twinTile;
-	}
-
-	/**
 	 * Ce qu'il se passe quand le joueur touche la tile spécial
 	 * @param gameM Le game manager
 	 * @param indexEntity L'indice de l'entité dans le tableau des entités

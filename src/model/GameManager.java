@@ -7,12 +7,7 @@ import model.tiles.IceTiles;
 import model.tiles.PortalTiles;
 import model.tiles.SpecialTiles;
 import model.tiles.TileManager;
-import view.GamePanel;
 
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Arrays;
 import java.util.Observable;
 
 public class GameManager extends Observable {
@@ -21,23 +16,21 @@ public class GameManager extends Observable {
     private int row;                        //Définit le nombre de lignes
     private int col;                        //Définit le nombre de colonne
 
-    private TileManager tileM = new TileManager();      //La classe TileManager
-    private CollisionChecker cChecker = new CollisionChecker(); //La classe CollisionChecker (contient toutes les fonctions qui vérifient les collisions)
-	private FileReader fReader = new FileReader();      //La classe FileReader (charge les fichiers des niveaux)
+    private final TileManager tileM = new TileManager();      //La classe TileManager
+    private final CollisionChecker cChecker = new CollisionChecker(); //La classe CollisionChecker (contient toutes les fonctions qui vérifient les collisions)
+	private final FileReader fReader = new FileReader();      //La classe FileReader (charge les fichiers des niveaux)
 
 	private int[][] mapTileNum;             // Liste des cases lu dans le fichier txt du niveau
     private int nbrBlock;                   // Compte le nombre de blocks en jeu
     private int nbrFinish;                  // Compte le nombre de blocks sur des plaques de pressions
 
-    private int[][] entityMap;              // Liste des entités lu dans le fichier txt du niveau
-    private int[][] entityTabSettings;      // Liste des coordonnées et des vitesse des entités en jeu
+	private int[][] entityTabSettings;      // Liste des coordonnées et des vitesse des entités en jeu
     private Entity[] entityTab;             // Listes des entitéss en jeu
     private int nbrEntity;                  // Nombre d'entité en jeu dans le niveau
 
 	private int[][] specialTilesTabCoordonate;	    // Liste des coordonnées des cases spéciales en jeu
     private SpecialTiles[] specialTilesTab;	        // Liste des cases spéciales en jeu
-    private int[][] specialTilesMap;                // Liste des cases spéciales lu dans le fichier txt du niveau
-    private int nbrSpecialTiles;
+	private int nbrSpecialTiles;
 
     private int numLevel;           // Numéro du niveau
 
@@ -52,9 +45,12 @@ public class GameManager extends Observable {
      * Initialise les paramètres du niveau (place les tiles, les entités et les tiles specials du niveau)
      */
     public void setSettings() {
-        nbrBlock = 0;
+		int[][] entityMap;					// Liste des entités lu dans le fichier txt du niveau
+		int[][] specialTilesMap;			// Liste des cases spéciales lu dans le fichier txt du niveau
+
+		nbrBlock = 0;
         // Choisit les fichiers à load en fonction du niveau
-        if(numLevel == 0) {
+		if(numLevel == 0) {
             entityMap = fReader.getSettingsEntity("/maps/level01Entity.txt", tileSize, this);
             mapTileNum = fReader.loadMap("/maps/level01.txt", col, row);
             specialTilesMap = fReader.getSpecialTiles("/maps/level01SpecialTiles.txt", this);
@@ -169,6 +165,9 @@ public class GameManager extends Observable {
         notifyObservers();
     }
 
+	/**
+	 * Fonction qui définit la direction de l'entité sur static (sa position lorsqu'il est immobile)
+	 */
 	public void stop() {
 		entityTab[0].setDirection("static");
 	}
@@ -212,7 +211,7 @@ public class GameManager extends Observable {
 						if(entityTab[i] instanceof Block) {
 
 							//Vérifie si le joueur touche ce block
-							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "up", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "up", entityTabSettings[0], entityTabSettings[i])) {
 
 								//Vérifie s'il y a un mur devant le block
 								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "up")) {
@@ -223,7 +222,7 @@ public class GameManager extends Observable {
 										//Vérifie que l'entité sélectionnée n'est pas le block vérifié
 										if(j != i) {
 											//Vérifie que le block ne touche pas l'entité s'il avance
-											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "up", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "up", entityTabSettings[i], entityTabSettings[j])) {
 												collisionOn = true;
 											}
 										}
@@ -276,13 +275,13 @@ public class GameManager extends Observable {
 					while(i < entityTabSettings.length && !collisionOn && !avancer) {
 						if(entityTab[i] instanceof Block) {
 
-							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "down", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "down", entityTabSettings[0], entityTabSettings[i])) {
 								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "down")) {
 
 									while (j < entityTabSettings.length && !collisionOn) {
 										if(j != i) {
 
-											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "down", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "down", entityTabSettings[i], entityTabSettings[j])) {
 
 												collisionOn = true;
 											}
@@ -328,12 +327,12 @@ public class GameManager extends Observable {
 					while(i < entityTabSettings.length && !collisionOn && !avancer) {
 						if(entityTab[i] instanceof Block) {
 
-							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "left", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[1], "left", entityTabSettings[0], entityTabSettings[i])) {
 								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "left")) {
 
 									while (j < entityTabSettings.length && !collisionOn) {
 										if(j != i) {
-											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "left", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "left", entityTabSettings[i], entityTabSettings[j])) {
 												collisionOn = true;
 											}
 										}
@@ -378,12 +377,12 @@ public class GameManager extends Observable {
 					while(i < entityTabSettings.length && !collisionOn && !avancer) {
 						if(entityTab[i] instanceof Block) {
 
-							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "right", entityTabSettings[0], entityTabSettings[i], tileSize)) {
+							if(cChecker.checkEntityEntity(entityTab[0], entityTab[i], "right", entityTabSettings[0], entityTabSettings[i])) {
 								if(!cChecker.checkBlock(entityTab[i], entityTabSettings[i], tileSize, tileM, mapTileNum, "right")) {
 
 									while (j < entityTabSettings.length && !collisionOn) {
 										if(j != i) {
-											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "right", entityTabSettings[i], entityTabSettings[j], tileSize)) {
+											if(cChecker.checkEntityEntity(entityTab[i], entityTab[j], "right", entityTabSettings[i], entityTabSettings[j])) {
 												collisionOn = true;
 											}
 										}
