@@ -159,10 +159,19 @@ public class GameManager extends Observable {
      * @param direction La direction de la touche appuyée
      */
     public void refresh(String direction) {
-        update(direction);
+		if (direction.equals("static")) {
+			stop();
+		}
+		else {
+			update(direction);
+		}
         setChanged();
         notifyObservers();
     }
+
+	public void stop() {
+		entityTab[0].setDirection("static");
+	}
 
     /**
      * Fonction qui update les coordonnées des entités

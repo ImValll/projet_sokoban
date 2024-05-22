@@ -8,7 +8,7 @@ import java.awt.*;
 public class SelectFrame extends JFrame {
     public SelectFrame() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
-        this.setTitle("SEAU CO BANC"); // Définit le titre de la fenêtre
+        this.setTitle("SEAU C.O. BANC"); // Définit le titre de la fenêtre
         this.setResizable(false);
 
         // Crée des boutons stylisés pour les différents niveaux

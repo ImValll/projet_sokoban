@@ -56,16 +56,16 @@ public class KeyHandler implements KeyListener {
         int code = e.getKeyCode();
 
         if(code == KeyEvent.VK_Z || code == KeyEvent.VK_UP) {
-            upPressed = false;
+            gM.refresh("static");
         }
         if(code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) {
-            downPressed = false;
+            gM.refresh("static");
         }
         if(code == KeyEvent.VK_Q || code == KeyEvent.VK_LEFT) {
-            leftPressed = false;
+            gM.refresh("static");
         }
         if(code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) {
-            rightPressed = false;
+            gM.refresh("static");
         }
     }
 
