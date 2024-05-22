@@ -29,4 +29,6 @@ public abstract class SpecialTiles extends Tile {
 	 * @param direction La direction par laquelle entre l'entité
 	 */
 	public abstract void actionTile(GameManager gameM, int indexEntity, String direction);
+
+	public abstract boolean canBeUse(GameManager gameM, int indexEntity, String direction);
 }

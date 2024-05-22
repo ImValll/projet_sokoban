@@ -1,5 +1,8 @@
 package model.entity;
 
+import model.CollisionChecker;
+import model.GameManager;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -26,6 +29,45 @@ public class Player extends Entity {
     public void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle) {
         this.solidArea = new Rectangle(xRectangle, yRectangle, widthRectangle, heightRectangle);
         direction = "static";
+    }
+
+    @Override
+    public boolean canMove(String direction, int indexTab, GameManager gameM, int[] entityCoordonate) {
+        boolean collisionOn = false;
+
+        if(gameM.getcChecker().checkEntityTile(this, entityCoordonate, gameM.getTileSize(), gameM.getTileM(), gameM.getMapTileNum())) {
+            collisionOn = true;
+        }
+        else {
+            boolean avancer = false;
+            int i = 0;
+
+            //Parcourt toutes les entités en jeu et s'arrête s'il les as toutes parcouru, si le joueur ne
+            // pourra pas avancer ou si le joueur à pu avancer
+            while (i < gameM.getEntityTabSettings().length && !collisionOn && !avancer) {
+
+                //Vérifie si l'entité est un block
+                if (gameM.getEntityTab()[i] instanceof Block) {
+
+                    //Vérifie si le joueur touche ce block
+                    if (gameM.getcChecker().checkEntityEntity(this, gameM.getEntityTab()[i], direction, entityCoordonate, gameM.getEntityTabSettings()[i])) {
+                        if (!gameM.getEntityTab()[i].canMove(direction, i, gameM, gameM.getEntityTabSettings()[i])) {
+                            collisionOn = true;
+                        } else {
+                            if(!gameM.updateBlock(direction, i)) {
+                                collisionOn = true;
+                            }
+                            else {
+                                avancer = true;
+                            }
+                        }
+                    }
+                }
+                i++;
+            }
+        }
+
+        return !collisionOn;
     }
 
     /**

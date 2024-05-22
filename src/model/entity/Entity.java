@@ -1,5 +1,7 @@
 package model.entity;
 
+import model.GameManager;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
@@ -12,6 +14,8 @@ public abstract class Entity {
     protected int spriteCounter = 0;    //Pour gérer les sprites de l'entités quand elle est animée
     protected int spriteNum = 1;        //Pour gérer les sprites de l'entités quand elle est animée
     protected Rectangle solidArea;      //La zone de colision de l'entité
+
+    public abstract boolean canMove(String direction, int indexTab, GameManager gameM, int[] entityCoordonate);
 
     /**
      * Getter de la direction

@@ -1,5 +1,7 @@
 package model.entity;
 
+import model.GameManager;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -26,6 +28,36 @@ public class Block extends Entity {
     public void setDefaultValues(int xBlock, int yBlock, int widthBlock, int heightBlock) {
         solidArea = new Rectangle(xBlock, yBlock, widthBlock, heightBlock);
         direction = "static";
+    }
+
+    @Override
+    public boolean canMove(String direction, int indexTab, GameManager gameM, int[] entityCoordonate) {
+        boolean collisionOn = false;
+
+        //Vérifie s'il y a un mur devant le block
+        if(gameM.getcChecker().checkBlock(this, entityCoordonate, gameM.getTileSize(), gameM.getTileM(), gameM.getMapTileNum(), direction)) {
+            collisionOn = true;
+            System.out.println("mur");
+        }
+        else {
+            int i = 0;
+
+            //Parcourt toutes les entités en jeu et s'arrête si elle ont toute été parcourue
+            //ou si le block et le joueur ne peuvent pas avancer
+            while (i < gameM.getEntityTabSettings().length && !collisionOn) {
+                //Vérifie que l'entité sélectionnée n'est pas le block vérifié
+                if(i != indexTab) {
+                    //Vérifie que le block ne touche pas l'entité s'il avance
+                    if(gameM.getcChecker().checkEntityEntity(this, gameM.getEntityTab()[i], direction, entityCoordonate, gameM.getEntityTabSettings()[i])) {
+                        collisionOn = true;
+                        System.out.println("block");
+                    }
+                }
+                i++;
+            }
+        }
+
+        return  !collisionOn;
     }
 
     /**

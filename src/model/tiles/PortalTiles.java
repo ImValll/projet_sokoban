@@ -42,4 +42,43 @@ public class PortalTiles extends SpecialTiles{
 				break;
 		}
 	}
+
+	@Override
+	public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
+		int[] coordonateTwin = gameM.getCoordonateSpecialTiles(twinTile.indexTab);
+		int[] newCoordonate;
+		boolean canMove = true;
+
+		switch (direction) {
+			case "up":
+				newCoordonate = new int[]{coordonateTwin[0] * gameM.getTileSize(), coordonateTwin[1] * gameM.getTileSize() - gameM.getTileSize(), 0};
+				if(!gameM.getEntityTab()[indexEntity].canMove(direction, indexEntity, gameM, newCoordonate)) {
+					canMove = false;
+				}
+				break;
+
+			case "down":
+				newCoordonate = new int[]{coordonateTwin[0] * gameM.getTileSize(), coordonateTwin[1] * gameM.getTileSize() + gameM.getTileSize(), 0};
+				if(!gameM.getEntityTab()[indexEntity].canMove(direction, indexEntity, gameM, newCoordonate)) {
+					canMove = false;
+				}
+				break;
+
+			case "left":
+				newCoordonate = new int[]{coordonateTwin[0] * gameM.getTileSize() - gameM.getTileSize(), coordonateTwin[1] * gameM.getTileSize(), 0};
+				if(!gameM.getEntityTab()[indexEntity].canMove(direction, indexEntity, gameM, newCoordonate)) {
+					canMove = false;
+				}
+				break;
+
+			case "right":
+				newCoordonate = new int[]{coordonateTwin[0] * gameM.getTileSize() + gameM.getTileSize(), coordonateTwin[1] * gameM.getTileSize(), 0};
+				if(!gameM.getEntityTab()[indexEntity].canMove(direction, indexEntity, gameM, newCoordonate)) {
+					canMove = false;
+				}
+				break;
+		}
+
+		return canMove;
+	}
 }
