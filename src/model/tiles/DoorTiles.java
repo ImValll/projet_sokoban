@@ -12,6 +12,13 @@ public class DoorTiles extends SpecialTiles{
         super(indexTab);
     }
 
+    /**
+     * Quand la porte est ouverte on peut se déplacer dessus normalement
+     * @param gameM Le game manager
+     * @param indexEntity L'indice de l'entité dans le tableau des entités
+     * @param direction La direction par laquelle entre l'entité
+     */
+
     @Override
     public void actionTile(GameManager gameM, int indexEntity, String direction) {
 
