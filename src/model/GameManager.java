@@ -37,13 +37,6 @@ public class GameManager extends Observable {
     public GameManager() {this.numLevel = 0;}
 
     /**
-     * Permet de fixer le niveau choisi
-     * @param numLevel Numero de niveau
-     */
-
-    public void setlevel(int numLevel) {this.numLevel = numLevel;}
-
-    /**
      * Initialise les paramètres du niveau (place les tiles, les entités et les tiles specials du niveau)
      */
     public void setSettings() {
