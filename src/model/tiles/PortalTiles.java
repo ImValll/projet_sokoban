@@ -43,6 +43,13 @@ public class PortalTiles extends SpecialTiles{
 		}
 	}
 
+	/**
+	 * Vérifie si l'entité peut utiliser le portail
+	 * @param gameM le GameManager
+	 * @param indexEntity L'index de l'entité dans le tableau des entités
+	 * @param direction La direction de déplacement de l'entité
+	 * @return Renvoie si le portail peut être utilisée ou non
+	 */
 	@Override
 	public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
 		int[] coordonateTwin = gameM.getCoordonateSpecialTiles(twinTile.indexTab);

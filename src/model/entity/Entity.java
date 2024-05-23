@@ -15,6 +15,14 @@ public abstract class Entity {
     protected int spriteNum = 1;        //Pour gérer les sprites de l'entités quand elle est animée
     protected Rectangle solidArea;      //La zone de colision de l'entité
 
+    /**
+     * Vérifie si l'entité peut bouger ou non
+     * @param direction La direction de déplacement
+     * @param indexTab L'index de l'entité dans le tableau des entités
+     * @param gameM le GameManager
+     * @param entityCoordonate Les coordonées et la vitesse de l'entité
+     * @return Renvoie si l'entité peut bouger ou non
+     */
     public abstract boolean canMove(String direction, int indexTab, GameManager gameM, int[] entityCoordonate);
 
     /**
@@ -98,6 +106,9 @@ public abstract class Entity {
      */
     public abstract void setDefaultValues(int xRectangle, int yRectangle, int widthRectangle, int heightRectangle);
 
+    /**
+     * Charge les images de l'entité
+     */
     public abstract void loadImage();
 
 }

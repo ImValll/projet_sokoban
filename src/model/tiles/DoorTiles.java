@@ -31,6 +31,13 @@ public class DoorTiles extends SpecialTiles{
         }
     }
 
+    /**
+     * Vérifie si l'entité peut utiliser la porte
+     * @param gameM le GameManager
+     * @param indexEntity L'index de l'entité dans le tableau des entités
+     * @param direction La direction de déplacement de l'entité
+     * @return Renvoie si la porte peut être utilisée ou non
+     */
     @Override
     public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
         return true;

@@ -30,5 +30,12 @@ public abstract class SpecialTiles extends Tile {
 	 */
 	public abstract void actionTile(GameManager gameM, int indexEntity, String direction);
 
+	/**
+	 * Vérifie si l'entité peut utiliser la case spéciale
+	 * @param gameM le GameManager
+	 * @param indexEntity L'index de l'entité dans le tableau des entités
+	 * @param direction La direction de déplacement de l'entité
+	 * @return Renvoie si la case spéciale peut être utilisée ou non
+	 */
 	public abstract boolean canBeUse(GameManager gameM, int indexEntity, String direction);
 }

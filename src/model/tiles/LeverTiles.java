@@ -38,6 +38,13 @@ public class LeverTiles extends SpecialTiles{
         }
     }
 
+    /**
+     * Vérifie si l'entité peut utiliser le levier
+     * @param gameM le GameManager
+     * @param indexEntity L'index de l'entité dans le tableau des entités
+     * @param direction La direction de déplacement de l'entité
+     * @return Renvoie si le levier peut être utilisée ou non
+     */
     @Override
     public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
         if (gameM.getEntityTab()[indexEntity] instanceof Player) {

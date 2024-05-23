@@ -94,6 +94,13 @@ public class IceTiles extends SpecialTiles {
 		}
 	}
 
+	/**
+	 * Vérifie si l'entité peut utiliser le bloc de glace
+	 * @param gameM le GameManager
+	 * @param indexEntity L'index de l'entité dans le tableau des entités
+	 * @param direction La direction de déplacement de l'entité
+	 * @return Renvoie si le bloc de glace peut être utilisée ou non
+	 */
 	@Override
 	public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
 		return true;

@@ -30,6 +30,14 @@ public class Block extends Entity {
         direction = "static";
     }
 
+    /**
+     * Vérifie si le bloc peut bouger
+     * @param direction La direction de déplacement
+     * @param indexTab L'index de l'entité dans le tableau des entités
+     * @param gameM le GameManager
+     * @param entityCoordonate Les coordonées et la vitesse de l'entité
+     * @return Renvoie si le block peut bouger ou non
+     */
     @Override
     public boolean canMove(String direction, int indexTab, GameManager gameM, int[] entityCoordonate) {
         boolean collisionOn = false;
