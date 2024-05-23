@@ -8,8 +8,7 @@ public class LeverTiles extends SpecialTiles{
     protected boolean State = false;
 
     /**
-     * Constructeur de SpecialTiles
-     *
+     * Constructeur de LeverTiles
      * @param indexTab L'indice de la tile dans le tableau des tiles speciales
      */
     public LeverTiles(int indexTab) {
@@ -17,7 +16,7 @@ public class LeverTiles extends SpecialTiles{
     }
 
     /**
-     * Change l'état de levier et l'image lorsque le joueur fonce dessus
+     * Change l'état State du levier et l'image lorsque le joueur fonce dessus
      * @param gameM Le game manager
      * @param indexEntity L'indice de l'entité dans le tableau des entités
      * @param direction La direction par laquelle entre l'entité

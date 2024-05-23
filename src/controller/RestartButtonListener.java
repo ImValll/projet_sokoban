@@ -18,7 +18,7 @@ public class RestartButtonListener implements ActionListener {
 	}
 
 	/**
-	 * Ce qu'il se passe quand le bouton est cliqué
+	 * Ce qu'il se passe quand le bouton est cliqué : recommence au niveau 1
 	 * @param e the event to be processed
 	 */
 	@Override

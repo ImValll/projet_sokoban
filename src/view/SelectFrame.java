@@ -6,6 +6,9 @@ import javax.swing.*;
 import java.awt.*;
 
 public class SelectFrame extends JFrame {
+    /**
+     * Constructeur de SelectFrame
+     */
     public SelectFrame() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  //Définit ce qu'il se passe si la fenêtre est fermée
         this.setTitle("SEAU C.O. BANC"); // Définit le titre de la fenêtre
