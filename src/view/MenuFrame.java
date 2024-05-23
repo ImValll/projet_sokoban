@@ -48,6 +48,11 @@ public class MenuFrame extends JFrame {
         this.setVisible(true);
     }
 
+    /**
+     * Creer un bouton stylisé
+     * @param text Le texte à afficher sur le bouton
+     * @return un JButton avec un style particulier
+     */
     // Méthode pour créer un bouton stylisé
     private JButton createStyledButton(String text) {
         JButton button = new JButton(text);

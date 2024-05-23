@@ -68,7 +68,11 @@ public class SelectFrame extends JFrame {
         this.setVisible(true);    // Rend la fenêtre visible
     }
 
-    // Méthode pour créer un bouton stylisé
+    /**
+     * Creer un bouton stylisé
+     * @param text Le texte à afficher sur le bouton
+     * @return un JButton avec un style particulier
+     */
     private JButton createStyledButton(String text) {
         JButton button = new JButton(text);
         button.setBackground(new Color(51, 153, 255)); // Couleur de fond
