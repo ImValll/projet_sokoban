@@ -25,7 +25,7 @@ public class KeyHandler implements KeyListener {
     }
 
     /**
-     * Si une case est appuyée, récupère la case et update le booléen si c'est une touche de mouvement
+     * Si une case est appuyée, récupère la case et appelle la fonction refresh avec la bonne direction si une case de mouvement est appuyée
      * @param e the event to be processed
      */
     @Override
@@ -47,7 +47,7 @@ public class KeyHandler implements KeyListener {
     }
 
     /**
-     * Si une case est relachée, récupère la case et update le booléen si c'est une touche de mouvement
+     * Si une case est relachée, récupère la case et appelle la fonction refresh avec la direction static si une case de mouvement est relachée
      * @param e the event to be processed
      */
     @Override
