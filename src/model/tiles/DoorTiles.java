@@ -5,7 +5,7 @@ import model.GameManager;
 public class DoorTiles extends SpecialTiles{
 
     /**
-     * Constructeur de SpecialTiles
+     * Constructeur de DoorTile
      * @param indexTab L'indice de la tile dans le tableau des tiles speciales
      */
     public DoorTiles(int indexTab) {

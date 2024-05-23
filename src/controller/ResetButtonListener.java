@@ -18,7 +18,7 @@ public class ResetButtonListener implements ActionListener {
 	}
 
 	/**
-	 * Ce qu'il se passe quand le bouton est cliqué
+	 * Ce qu'il se passe quand le bouton est cliqué : Reinitialise le niveau
 	 * @param e the event to be processed
 	 */
 	@Override

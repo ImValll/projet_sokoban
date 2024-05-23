@@ -7,6 +7,10 @@ import java.awt.*;
 
 public class MenuFrame extends JFrame {
 
+    /**
+     * Constructeur de MenuFrame
+     */
+
     public MenuFrame() {
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
