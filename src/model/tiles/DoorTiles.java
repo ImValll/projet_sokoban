@@ -1,0 +1,38 @@
+package model.tiles;
+
+import model.GameManager;
+
+public class DoorTiles extends SpecialTiles{
+
+    /**
+     * Constructeur de SpecialTiles
+     * @param indexTab L'indice de la tile dans le tableau des tiles speciales
+     */
+    public DoorTiles(int indexTab) {
+        super(indexTab);
+    }
+
+    @Override
+    public void actionTile(GameManager gameM, int indexEntity, String direction) {
+
+        switch (direction) {
+            case "up":
+                gameM.getEntityTabSettings()[0][1] -= gameM.getEntityTabSettings()[0][2];
+                break;
+            case "down":
+                gameM.getEntityTabSettings()[0][1] += gameM.getEntityTabSettings()[0][2];
+                break;
+            case "left":
+                gameM.getEntityTabSettings()[0][0] -= gameM.getEntityTabSettings()[0][2];
+                break;
+            case "right":
+                gameM.getEntityTabSettings()[0][0]  += gameM.getEntityTabSettings()[0][2];
+                break;
+        }
+    }
+
+    @Override
+    public boolean canBeUse(GameManager gameM, int indexEntity, String direction) {
+        return true;
+    }
+}

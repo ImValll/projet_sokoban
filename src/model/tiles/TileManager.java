@@ -13,7 +13,7 @@ public class TileManager {
      */
     public TileManager() {
 
-        tile = new Tile[15];
+        tile = new Tile[19];
 
         loadImage();
     }
@@ -79,12 +79,27 @@ public class TileManager {
             // Et modifier 8 lignes dans la fonction checkEntitySpecialTile de CollisionChecker.
 
             // Si on ajoute une case spécial : ajouter sa classe, modifier loadImage de Tile Manager et ajouter son image
+            // Modifier le GameManager
 
             tile[13] = new Tile();  //Les portails
             tile[13].image = ImageIO.read(getClass().getResourceAsStream("/tiles/portal_01.png"));
 
             tile[14] = new Tile();  //Les blocs de glaces
             tile[14].image = ImageIO.read(getClass().getResourceAsStream("/tiles/ice_01.png"));
+
+            tile[15] = new Tile();  //Levier fermé
+            tile[15].image = ImageIO.read(getClass().getResourceAsStream("/tiles/lever_02.png"));
+
+            tile[16] = new Tile(); //Levier ouvert
+            tile[16].image = ImageIO.read(getClass().getResourceAsStream("/tiles/lever_01.png"));
+
+            tile[17] = new Tile();  //Porte spéciale ouverte
+            tile[17].image = ImageIO.read(getClass().getResourceAsStream("/tiles/door_02.png"));
+            tile[17].collision = true;
+
+            tile[18] = new Tile();  //Porte spéciale fermée
+            tile[18].image = ImageIO.read(getClass().getResourceAsStream("/tiles/door_01.png"));
+
         }catch(IOException e) {
             e.printStackTrace();
         }

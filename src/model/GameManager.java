@@ -3,10 +3,7 @@ package model;
 import model.entity.Block;
 import model.entity.Entity;
 import model.entity.Player;
-import model.tiles.IceTiles;
-import model.tiles.PortalTiles;
-import model.tiles.SpecialTiles;
-import model.tiles.TileManager;
+import model.tiles.*;
 
 import java.util.Observable;
 
@@ -75,6 +72,11 @@ public class GameManager extends Observable {
 			mapTileNum = fReader.loadMap("/maps/level05.txt", col, row);
 			specialTilesMap = fReader.getSpecialTiles("/maps/level05SpecialTiles.txt", this);
 		}
+        else if(numLevel == 5) {
+            entityMap = fReader.getSettingsEntity("/maps/level06Entity.txt", tileSize, this);
+            mapTileNum = fReader.loadMap("/maps/level06.txt", col, row);
+            specialTilesMap = fReader.getSpecialTiles("/maps/level06SpecialTiles.txt", this);
+        }
         else {
             entityMap = fReader.getSettingsEntity("/maps/endLevelEntity.txt", tileSize, this);
             mapTileNum = fReader.loadMap("/maps/endLevel.txt", col, row);
@@ -115,6 +117,14 @@ public class GameManager extends Observable {
                 mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 14;
                 specialTilesTab[j] = new IceTiles(j);
             }
+            else if (specialTilesMap[i][0] == 2) {
+                mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 15;
+                specialTilesTab[j] = new LeverTiles(j);
+            }
+            else if (specialTilesMap[i][0] == 3) {
+                mapTileNum[specialTilesMap[i][1]][specialTilesMap[i][2]] = 17;
+                specialTilesTab[j] = new DoorTiles(j);
+            }
 
             j++;
             if(specialTilesMap[i][3] != -1) {
@@ -127,6 +137,14 @@ public class GameManager extends Observable {
                 else if (specialTilesMap[i][3] == 1) {
                     mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 14;
                     specialTilesTab[j] = new IceTiles(j);
+                }
+                else if (specialTilesMap[i][3] == 2) {
+                    mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 15;
+                    specialTilesTab[j] = new LeverTiles(j);
+                }
+                else if (specialTilesMap[i][3] == 3) {
+                    mapTileNum[specialTilesMap[i][4]][specialTilesMap[i][5]] = 17;
+                    specialTilesTab[j] = new DoorTiles(j);
                 }
 
                 specialTilesTab[j - 1].setTwinTile(specialTilesTab[j]);
@@ -242,7 +260,7 @@ public class GameManager extends Observable {
 		}
 
 
-		//Cette partie sert à modifier l'image du joueur tout les 8 déplacements
+		//Cette partie sert à modifier l'image du joueur tous les 8 déplacements
 		entityTab[0].setSpriteCounter(entityTab[0].getSpriteCounter() + 1);
 		if(entityTab[0].getSpriteCounter() > 6) {
 			if(entityTab[0].getSpriteNum() != 4) {
@@ -339,6 +357,16 @@ public class GameManager extends Observable {
      */
     public int[][] getMapTileNum() {
         return mapTileNum;
+    }
+
+    /**
+     *
+     * @param x
+     * @param y
+     * @param value
+     */
+    public void setMapTileNum(int x, int y, int value) {
+        mapTileNum[x][y] =  value;
     }
 
     /**

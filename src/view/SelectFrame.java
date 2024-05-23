@@ -27,6 +27,9 @@ public class SelectFrame extends JFrame {
         JButton cinquiemeNiveau = createStyledButton("Niveau 5");
         cinquiemeNiveau.addActionListener(new StartLevelButtonListener(this, 4));
 
+        JButton sixiemeNiveau = createStyledButton("Niveau 6");
+        sixiemeNiveau.addActionListener(new StartLevelButtonListener(this, 5));
+
         // Crée un bouton de retour stylisé
         JButton retour = createStyledButton("Retour");
         retour.addActionListener(new MenuFromSelectButtonListener(this));
@@ -43,6 +46,8 @@ public class SelectFrame extends JFrame {
         levelButtonPanel.add(quatriemeNiveau);
         levelButtonPanel.add(Box.createHorizontalStrut(10)); // Ajoute un espace horizontal de 10 pixels
         levelButtonPanel.add(cinquiemeNiveau);
+        levelButtonPanel.add(Box.createHorizontalStrut(10)); // Ajoute un espace horizontal de 10 pixels
+        levelButtonPanel.add(sixiemeNiveau);
 
         // Création d'un JPanel pour contenir le bouton de retour
         JPanel returnButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
