@@ -28,7 +28,7 @@ public class StartLevelButtonListener implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         GameManager gameM = new GameManager();
-        gameM.setlevel(level);
+        gameM.setNumLevel(level);
         GameFrame gameF = new GameFrame(gameM);
         gameM.addObserver(gameF);
         selectF.dispose();
