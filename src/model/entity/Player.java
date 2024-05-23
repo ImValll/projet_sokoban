@@ -1,6 +1,5 @@
 package model.entity;
 
-import model.CollisionChecker;
 import model.GameManager;
 
 import javax.imageio.ImageIO;
